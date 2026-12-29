@@ -136,7 +136,7 @@ async function share() {
         </ul>
         <div class="go">
           <a class="main" :href="askUrl(ais[me].id, followUp(item, result.missed))" target="_blank" rel="noopener"
-            @click="copy(followUp(item, result.missed), '복사했어요. 새 창에 붙여 넣어 주세요.')">빼놓은 답까지 {{ ais[me].name }}에 비교 부탁하기</a>
+            @click="copy(followUp(item, result.missed), ais[me].id === 'navertab' ? '복사했어요. 네이버 검색에서 AI 탭을 눌러 주세요.' : '복사했어요. 새 창에 붙여 넣어 주세요.')">빼놓은 답까지 {{ ais[me].name }}에 비교 부탁하기</a>
           <button type="button" @click="share">공유하기</button>
         </div>
         <p v-if="nextAi" class="more">
@@ -169,7 +169,7 @@ async function share() {
     <p v-if="item">{{ item.week }} 주에 측정한 AI 답변으로 찾았어요. 지금 물으면 답이 다를 수 있어요.</p>
     <p>많이 나온 답이 더 좋은 제품이라는 뜻은 아니에요. 사기 전에 가격과 사양을 확인하세요.</p>
     <p>
-      <a :href="item ? `https://www.genrank.com/ko-kr/c/${item.category}` : 'https://www.genrank.com/'"
+      <a :href="item ? `https://www.genrank.com/ko-kr/q/${item.slug}` : 'https://www.genrank.com/'"
         target="_blank" rel="noopener">출처: GenRank.com</a>
     </p>
   </footer>

@@ -38,11 +38,11 @@ function page(title, desc, path, body) {
 
 const links = items.map((i) => `<li><a href="${base}q/${i.slug}/">${esc(i.item)}</a></li>`).join('')
 const how = 'AI 한 곳에 물어보고 사려는 순간, 다른 AI들은 말했는데 그 AI가 빼놓은 답을 바로 보여드려요.'
-const source = '<p><a href="https://www.genrank.com/">출처: GenRank.com</a></p>'
+const source = (path = '') => `<p><a href="https://www.genrank.com/${path}">출처: GenRank.com</a></p>`
 
 writeFileSync(
   new URL('index.html', dist),
-  page('AI가 빼놓은 답: 사기 전에 한 번 더 확인하기', how, '', `<h1>AI가 빼놓은 답</h1><p>${how}</p><ul>${links}</ul>${source}`),
+  page('AI가 빼놓은 답: 사기 전에 한 번 더 확인하기', how, '', `<h1>AI가 빼놓은 답</h1><p>${how}</p><ul>${links}</ul>${source()}`),
 )
 for (const i of items) {
   const dir = new URL(`q/${i.slug}/`, dist)
@@ -56,7 +56,7 @@ for (const i of items) {
       `"${i.text}" AI 한 곳에만 물었다면 빼놓은 답이 있을 수 있어요. AI 두 곳 이상이 말한 답은 ${shared.length}개예요.`,
       `q/${i.slug}/`,
       `<h1>${esc(i.item)}, AI가 빼놓은 답</h1><p>${how}</p><h2>${esc(i.text)}</h2><ul>${names}</ul>` +
-        `<p>${i.week} 주에 측정한 AI 답변입니다. 추천이나 품질 평가가 아닙니다.</p><ul>${links}</ul>${source}`,
+        `<p>${i.week} 주에 측정한 AI 답변입니다. 추천이나 품질 평가가 아닙니다.</p><ul>${links}</ul>${source(`ko-kr/q/${i.slug}`)}`,
     ),
   )
 }
