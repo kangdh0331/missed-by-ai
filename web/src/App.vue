@@ -26,12 +26,14 @@ function savedAi() {
 }
 const fromUrl = new URLSearchParams(location.search).get('ai')
 const me = ref(Math.max(0, ais.findIndex((a) => a.id === (fromUrl ?? savedAi() ?? 'gpt'))))
+// 공유받은 링크로 온 사람에게는 결과를 맨 위에 보여준다.
+const landed = Boolean(slugInUrl() && !wrongUrl.value)
 const example = ref(!slugInUrl() && !fromUrl)
 
 // 붙여 넣은 답. 이 기기 안에서만 쓰고 어디에도 보내거나 저장하지 않는다.
 const text = ref('')
 const pasted = ref('')
-const picking = ref(!example.value)
+const picking = ref(false)
 const resultBox = ref(null)
 const waiting = ref('') // 물건을 몰라서 사용자가 고르기를 기다리는 답
 // '소니 WF-1000XM6'이 있으면 '소니'는 따로 보여주지 않는다.
@@ -40,6 +42,17 @@ const known = computed(() => {
   return names.filter((a) => !names.some((b) => a !== b && norm(b).includes(norm(a))))
 })
 const namesIn = (i) => findNames(pasted.value, i.answers, i.item).map((n) => i.answers[n].name)
+
+// 물건 고르기: 이름으로 찾거나, 갈래마다 몇 개만 먼저 보여준다.
+const FIRST = 12
+const find = ref('')
+const all = ref(false)
+const inGroup = computed(() => {
+  const word = norm(find.value)
+  return items.filter((i) => (word ? norm(i.item).includes(word) : i.group === group.value))
+})
+const choices = computed(() => (all.value ? inGroup.value : inGroup.value.filter((i, n) => n < FIRST || i === item.value)))
+watch([group, find], () => (all.value = false))
 
 const seen = ref([])
 const status = ref('')
@@ -64,13 +77,21 @@ function remember() {
   history.replaceState(null, '', pageUrl.value)
   document.title = `${item.value.item}, AI가 빼놓은 답`
 }
+async function showResult() {
+  picking.value = false
+  await nextTick()
+  resultBox.value?.scrollIntoView({ behavior: 'smooth' })
+}
 function chooseItem(i) {
   item.value = i
+  group.value = i.group
+  find.value = ''
   if (waiting.value) {
     pasted.value = waiting.value
     waiting.value = note.value = ''
   }
   remember()
+  if (pasted.value) showResult()
 }
 function chooseAi(n) {
   me.value = n
@@ -81,8 +102,10 @@ function chooseAi(n) {
   } catch {
     // 저장할 수 없어도 계속 쓸 수 있다.
   }
+  showResult()
 }
 async function check() {
+  document.activeElement?.blur() // 휴대폰 자판을 내린다
   const answer = text.value.trim()
   if (!answer) {
     note.value = '받은 답을 먼저 붙여 넣어 주세요.'
@@ -101,8 +124,13 @@ async function check() {
     note.value = `어떤 물건의 답인지 찾지 못했어요. 지금은 물건 ${items.length}개만 알아요. 아래에서 골라 주세요.`
     return
   }
-  await nextTick()
-  resultBox.value?.scrollIntoView({ behavior: 'smooth' })
+  showResult()
+}
+// 빈 칸에 길게 눌러 붙여 넣으면 버튼을 누르지 않아도 바로 찾는다.
+async function pastedIn() {
+  if (text.value) return
+  await new Promise((done) => setTimeout(done))
+  if (text.value.trim()) check()
 }
 async function pasteNow() {
   try {
@@ -163,12 +191,12 @@ async function share() {
     </p>
   </header>
 
-  <main v-if="item">
+  <main v-if="item" :class="{ first: landed && !pasted && !waiting }">
     <p v-if="wrongUrl" class="notice">찾는 물건이 없어서 다른 물건을 보여드려요.</p>
 
     <section class="paste">
       <label for="answer">AI에게 받은 추천 답을 붙여 넣으세요</label>
-      <textarea id="answer" v-model="text" rows="5" placeholder="무선 이어폰은 아이폰이면 에어팟 프로 3, 갤럭시면…"></textarea>
+      <textarea id="answer" v-model="text" rows="4" @paste="pastedIn" placeholder="무선 이어폰은 아이폰이면 에어팟 프로 3, 갤럭시면…"></textarea>
       <div class="go">
         <button type="button" class="main" @click="text.trim() ? check() : pasteNow()">{{ text.trim() ? '빠진 제품 찾기' : '복사한 답 붙여 넣기' }}</button>
         <button v-if="text" type="button" @click="text = pasted = waiting = note = ''">지우기</button>
@@ -178,14 +206,17 @@ async function share() {
     </section>
 
     <details class="ask" :open="picking" @toggle="picking = $event.target.open">
-      <summary>{{ pasted ? '물건이 다른가요? 직접 고르기' : '받은 답이 없나요? 물건과 AI 고르기' }}</summary>
+      <summary>{{ pasted ? '물건이 다른가요? 직접 고르기' : example ? '받은 답이 없나요? 물건과 AI 고르기' : '다른 물건이나 AI 고르기' }}</summary>
       <h2>무엇을 사려고 하나요?</h2>
-      <div class="tabs">
+      <input v-model="find" type="search" enterkeyhint="search" autocomplete="off" aria-label="물건 이름으로 찾기" placeholder="물건 이름으로 찾기" />
+      <div v-if="!find.trim()" class="tabs">
         <button v-for="g in groups" :key="g" type="button" :aria-pressed="g === group" @click="group = g">{{ g }}</button>
       </div>
       <div class="chips">
-        <button v-for="i in items.filter((x) => x.group === group)" :key="i.slug" type="button"
+        <button v-for="i in choices" :key="i.slug" type="button"
           :aria-pressed="i === item" @click="chooseItem(i)">{{ i.item }}</button>
+        <button v-if="choices.length < inGroup.length" type="button" class="rest" @click="all = true">{{ inGroup.length - choices.length }}개 더 보기</button>
+        <p v-if="!inGroup.length">아직 모르는 물건이에요. 다른 이름으로 찾아보세요.</p>
       </div>
 
       <h2>어느 AI에 물어봤나요?</h2>
@@ -222,11 +253,6 @@ async function share() {
             @click="copy(followUp(item, result.missed), ais[me].id === 'navertab' ? '복사했어요. 네이버 검색에서 AI 탭을 눌러 주세요.' : '복사했어요. 새 창에 붙여 넣어 주세요.')">빼놓은 답까지 {{ ais[me].name }}에 비교 부탁하기</a>
           <button type="button" @click="share">공유하기</button>
         </div>
-        <p v-if="nextAi" class="more">
-          다른 AI에도 묻고 싶다면, 이 중 {{ result.nextCount }}개를 말한
-          <a :href="askUrl(nextAi.id, item.text)" target="_blank" rel="noopener"
-            @click="copy(item.text, nextAi.id === 'navertab' ? '질문을 복사했어요. 네이버 검색에서 AI 탭을 눌러 주세요.' : '질문을 복사했어요. 새 창에 붙여 넣어 주세요.')">{{ nextAi.name }} 열기</a>
-        </p>
       </template>
       <template v-else>
         <h2 class="enough">빼놓은 답이 없어요</h2>
@@ -234,6 +260,11 @@ async function share() {
         <div class="go"><button type="button" @click="share">공유하기</button></div>
       </template>
       <p class="status" role="status">{{ status }}</p>
+      <p v-if="nextAi && result.missed.length" class="more">
+        다른 AI에도 묻고 싶다면, 이 중 {{ result.nextCount }}개를 말한
+        <a :href="askUrl(nextAi.id, item.text)" target="_blank" rel="noopener"
+          @click="copy(item.text, nextAi.id === 'navertab' ? '질문을 복사했어요. 네이버 검색에서 AI 탭을 눌러 주세요.' : '질문을 복사했어요. 새 창에 붙여 넣어 주세요.')">{{ nextAi.name }} 열기</a>
+      </p>
 
       <details class="edit">
         <summary>내가 받은 답과 다른가요? 고치면 다시 찾아 드려요</summary>
