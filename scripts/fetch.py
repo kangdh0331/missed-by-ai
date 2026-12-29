@@ -1,4 +1,4 @@
-"""GenRank API에서 퀴즈에 쓸 주제, 질문, 답변을 받는다.
+"""GenRank API에서 서비스에 쓸 주제, 질문, 답변을 받는다.
 
 python scripts/fetch.py             측정 주, 측정하는 AI, 주제 보기
 python scripts/fetch.py questions   TOPICS에 적은 주제의 질문 목록 받기
@@ -60,6 +60,27 @@ TOPICS = (
     "products-sports-running",
     "products-sports-camping",
     "products-fashion-luggage",
+    "products-electronics-cameras",
+    "products-electronics-gaming",
+    "products-electronics-smarthome",
+    "products-electronics-projectors",
+    "products-electronics-printers",
+    "products-electronics-networking",
+    "products-electronics-speakers",
+    "products-electronics-ereaders",
+    "products-electronics-storage",
+    "products-home-bidets",
+    "products-home-bedding",
+    "products-home-cookware",
+    "products-baby-nursery",
+    "products-baby-carriers",
+    "products-baby-safety",
+    "products-sports-fitness",
+    "products-sports-cycling",
+    "products-sports-golf",
+    "products-vehicles-accessories",
+    "products-vehicles-micromobility",
+    "products-beauty-devices",
 )
 BATCH = 50  # /questions/results 한 번에 부를 수 있는 질문 수
 MAX_TRIES = 4

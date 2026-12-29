@@ -47,3 +47,85 @@ running-shoes-beginners-ko,러닝 입문자에게 좋은 러닝화는?,products-
 sports-camping-best-general-4,발 편한 등산화 추천해 줘,products-sports-camping,여행·운동·뷰티,등산화,확정,본인
 sports-camping-best-general,캠핑 텐트 브랜드 추천해 줘,products-sports-camping,여행·운동·뷰티,캠핑 텐트,확정,본인
 sunscreens-ko,가장 좋은 선크림은?,products-beauty-suncare,여행·운동·뷰티,선크림,확정,본인
+home-appliances-major-transactional-air-conditioner,원룸에 달기 좋은 가성비 벽걸이 에어컨 추천해 줘,products-home-appliances-major,가전,벽걸이 에어컨,확정,본인
+home-appliances-major-best-refrigerator,1인 가구용 소형 냉장고 추천해 줘,products-home-appliances-major,가전,소형 냉장고,확정,본인
+home-appliances-major-best-washing-machine,세탁기 건조기 일체형 괜찮은 제품 추천해 줘,products-home-appliances-major,가전,일체형 세탁건조기,제외,
+home-appliances-major-best-induction,인덕션 전기레인지 추천해 줘,products-home-appliances-major,가전,인덕션,제외,
+home-appliances-small-best-juicer,착즙기 추천해 줘,products-home-appliances-small,가전,착즙기,확정,본인
+home-vacuums-best-wet-dry-mop,물걸레 청소기 괜찮은 거 추천해 줘,products-home-vacuums,가전,물걸레 청소기,확정,본인
+home-vacuums-best-bed-cleaning,침구 청소기 추천해 줘,products-home-vacuums,가전,침구 청소기,확정,본인
+home-vacuums-transactional-cordless-stick,가성비 좋은 핸디 청소기 추천해 줘,products-home-vacuums,가전,핸디 청소기,제외,
+home-coffee-machines-best-drip-filter,드립 커피머신 괜찮은 거 추천해 줘,products-home-coffee-machines,가전,드립 커피머신,확정,본인
+home-coffee-machines-best-semi-automatic,입문용 반자동 에스프레소 머신 추천해 줘,products-home-coffee-machines,가전,반자동 커피머신,확정,본인
+home-bidets-best-general,비데 어디 제품이 좋아?,products-home-bidets,가전,비데,확정,본인
+home-cookware-best-frying-pan-2,코팅 오래가는 프라이팬 추천해 줘,products-home-cookware,가전,프라이팬,제외,
+home-cookware-best-kitchen-knife,잘 드는 주방칼 브랜드 추천해 줘,products-home-cookware,가전,주방칼,확정,본인
+home-cookware-best-cast-iron,오래 쓰기 좋은 무쇠냄비나 주물냄비 추천해 줘,products-home-cookware,가전,무쇠냄비,제외,
+electronics-phones-best-general-5,폴더블폰 뭐가 좋아?,products-electronics-phones,전자기기,폴더블폰,확정,본인
+headphones-sound-quality-ko,음질이 가장 좋은 헤드폰은?,products-electronics-audio,전자기기,고음질 헤드폰,확정,본인
+electronics-computers-best-general-4,미니 PC 추천해 줘,products-electronics-computers,전자기기,미니 PC,제외,
+electronics-computers-best-general-3,일체형 PC 추천해 줘,products-electronics-computers,전자기기,일체형 PC,확정,본인
+electronics-peripherals-best-general-2,기계식 키보드 입문용 추천해 줘,products-electronics-peripherals,전자기기,기계식 키보드,제외,
+electronics-power-best-general,마그네틱 무선 보조배터리 추천해 줘,products-electronics-power,전자기기,마그네틱 보조배터리,확정,본인
+electronics-tvs-best-general-3,가성비 좋은 사무용 모니터 추천해 줘,products-electronics-tvs,전자기기,사무용 모니터,제외,
+electronics-tvs-best-general-4,이동식 TV나 스마트 모니터 추천해 줘,products-electronics-tvs,전자기기,이동식 TV,확정,본인
+electronics-wearables-best-general-4,가성비 좋은 스마트밴드 추천해 줘,products-electronics-wearables,전자기기,스마트밴드,확정,본인
+electronics-wearables-best-general-2,수면이나 건강 체크용 스마트링 추천해 줘,products-electronics-wearables,전자기기,스마트링,확정,본인
+electronics-cameras-best-general,취미로 찍기 좋은 미러리스 카메라 추천해 줘,products-electronics-cameras,전자기기,미러리스 카메라,확정,본인
+electronics-cameras-best-general-2,여행 가서 쓰기 좋은 똑딱이 카메라 추천해 줘,products-electronics-cameras,전자기기,똑딱이 카메라,확정,본인
+electronics-gaming-best-general,게이밍 모니터 추천해 줘,products-electronics-gaming,전자기기,게이밍 모니터,제외,
+graphics-cards-offer-value-gamers-ko,게이머에게 가성비가 가장 좋은 그래픽카드는?,products-electronics-gaming,전자기기,그래픽카드,확정,본인
+electronics-gaming-best-general-3,게임용 CPU 추천해 줘,products-electronics-gaming,전자기기,게임용 CPU,확정,본인
+electronics-gaming-best-general-4,휴대용 게이밍 PC 추천해 줘,products-electronics-gaming,전자기기,휴대용 게이밍 PC,확정,본인
+electronics-smarthome-best-general-3,스마트 도어락 추천해 줘,products-electronics-smarthome,전자기기,스마트 도어락,확정,본인
+electronics-smarthome-best-general-2,AI 스피커 추천해 줘,products-electronics-smarthome,전자기기,AI 스피커,확정,본인
+electronics-projectors-best-general,자취방에서 쓰기 좋은 빔프로젝터 추천해 줘,products-electronics-projectors,전자기기,빔프로젝터,확정,본인
+printers-overall-ko,가장 좋은 프린터는?,products-electronics-printers,전자기기,프린터,확정,본인
+electronics-printers-best-general-2,휴대폰 사진 뽑기 좋은 포토 프린터 추천해 줘,products-electronics-printers,전자기기,포토 프린터,확정,본인
+wi-fi-routers-overall-ko,가장 좋은 와이파이 공유기는?,products-electronics-networking,전자기기,와이파이 공유기,확정,본인
+electronics-speakers-best-general,휴대용 블루투스 스피커 추천해 줘,products-electronics-speakers,전자기기,블루투스 스피커,확정,본인
+soundbars-home-theater-setups-ko,홈시어터용으로 좋은 사운드바는?,products-electronics-speakers,전자기기,사운드바,확정,본인
+electronics-speakers-best-general-2,입문용 턴테이블 추천해 줘,products-electronics-speakers,전자기기,턴테이블,확정,본인
+e-readers-overall-ko,가장 좋은 전자책 리더기는?,products-electronics-ereaders,전자기기,전자책 리더기,확정,본인
+reliable-external-ssds-hard-drives-ko,가장 믿을 만한 외장 SSD와 외장하드는?,products-electronics-storage,전자기기,외장 SSD,제외,
+electronics-storage-best-general,가정용 NAS 추천해 줘,products-electronics-storage,전자기기,가정용 NAS,확정,본인
+home-furniture-best-bed-mattress-2,아이랑 같이 자기 좋은 패밀리 침대 추천해 줘,products-home-furniture,가구,패밀리 침대,확정,본인
+home-furniture-best-bed-mattress,튼튼하고 삐걱거리지 않는 침대 프레임 추천해 줘,products-home-furniture,가구,침대 프레임,제외,
+sofa-beds-for-guests,손님 왔을 때 펴서 쓰기 좋은 소파베드 추천해 줘,products-home-furniture,가구,소파베드,제외,
+home-mattresses-best-latex,라텍스 매트리스 추천해 줘,products-home-mattresses,가구,라텍스 매트리스,제외,
+desks-elementary-school-kids,초등학생 책상 추천해 줘,products-home-furniture,가구,초등학생 책상,제외,
+home-bedding-best-pillow,목 편한 베개 브랜드 추천해 줘,products-home-bedding,가구,베개,확정,본인
+home-bedding-best-goose-down,구스 이불 좋은 브랜드 추천해 줘,products-home-bedding,가구,구스 이불,확정,본인
+baby-strollers-best-strollers-2,디럭스 유모차 추천해 줘,products-baby-strollers,육아·반려동물,디럭스 유모차,확정,본인
+lightweight-strollers-travel-ko,여행용으로 좋은 경량 유모차는?,products-baby-strollers,육아·반려동물,경량 유모차,확정,본인
+baby-strollers-best-safety-and-installation,주니어 카시트 추천해 줘,products-baby-strollers,육아·반려동물,주니어 카시트,확정,본인
+baby-nursery-best-baby-crib-2,신생아 아기침대 추천해 줘,products-baby-nursery,육아·반려동물,아기침대,확정,본인
+baby-nursery-best-baby-crib,범퍼침대 인기 있는 브랜드 추천해 줘,products-baby-nursery,육아·반려동물,범퍼침대,확정,본인
+baby-carriers-best-general,허리랑 어깨 편한 아기띠 추천해 줘,products-baby-carriers,육아·반려동물,아기띠,확정,본인
+baby-carriers-best-general-3,힙시트 인기 있는 브랜드 추천해 줘,products-baby-carriers,육아·반려동물,힙시트,확정,본인
+baby-monitors-ko,가장 좋은 베이비 모니터는?,products-baby-safety,육아·반려동물,베이비 모니터,확정,본인
+baby-safety-best-safety-gate,아기 안전문 튼튼한 브랜드 추천해 줘,products-baby-safety,육아·반려동물,아기 안전문,확정,본인
+baby-nursery-best-play-mat,아기 놀이방 매트 추천해 줘,products-baby-nursery,육아·반려동물,놀이방 매트,확정,본인
+pets-tech-best-automatic-feeder-2,고양이 자동 급식기 추천해 줘,products-pets-tech,육아·반려동물,고양이 자동 급식기,확정,본인
+pets-tech-best-smart-water-fountain,고양이 정수기 추천해 줘,products-pets-tech,육아·반려동물,고양이 정수기,확정,본인
+pets-tech-best-pet-camera,간식 주는 기능 있는 펫캠 추천해 줘,products-pets-tech,육아·반려동물,펫캠,확정,본인
+sports-running-best-general-2,마라톤 대회용 카본 러닝화 추천해 줘,products-sports-running,여행·운동·뷰티,카본 러닝화,확정,본인
+sports-camping-best-general-2,가볍고 튼튼한 캠핑 의자 추천해 줘,products-sports-camping,여행·운동·뷰티,캠핑 의자,제외,
+sports-camping-best-general-3,동계 캠핑용 난로 추천해 줘,products-sports-camping,여행·운동·뷰티,캠핑 난로,확정,본인
+sports-fitness-best-general,집에서 쓰기 좋은 접이식 러닝머신 추천해 줘,products-sports-fitness,여행·운동·뷰티,접이식 러닝머신,확정,본인
+sports-fitness-best-general-2,가정용 실내 자전거 추천해 줘,products-sports-fitness,여행·운동·뷰티,실내 자전거,확정,본인
+sports-cycling-best-general-2,접이식 자전거 추천해 줘,products-sports-cycling,여행·운동·뷰티,접이식 자전거,확정,본인
+sports-cycling-best-general,입문용 로드자전거 추천해 줘,products-sports-cycling,여행·운동·뷰티,로드자전거,확정,본인
+sports-golf-best-general-2,비거리 잘 나오는 드라이버 추천해 줘,products-sports-golf,여행·운동·뷰티,골프 드라이버,확정,본인
+sports-golf-best-general-3,골프 거리측정기 추천해 줘,products-sports-golf,여행·운동·뷰티,골프 거리측정기,확정,본인
+vehicles-micromobility-best-general,전기자전거 추천해 줘,products-vehicles-micromobility,여행·운동·뷰티,전기자전거,확정,본인
+vehicles-micromobility-best-general-2,가성비 좋은 전동킥보드 추천해 줘,products-vehicles-micromobility,여행·운동·뷰티,전동킥보드,확정,본인
+beauty-devices-best-hair-dryer,바람 세고 모발 손상 적은 헤어 드라이기 추천해 줘,products-beauty-devices,여행·운동·뷰티,헤어 드라이기,확정,본인
+beauty-devices-best-hair-iron,손상 적은 고데기 브랜드 추천해 줘,products-beauty-devices,여행·운동·뷰티,고데기,확정,본인
+beauty-devices-best-led-mask,효과 좋은 LED 마스크 추천해 줘,products-beauty-devices,여행·운동·뷰티,LED 마스크,확정,본인
+round-head-rotating-electric-toothbrushes,머리가 동그란 회전식 전동칫솔 중에 뭐가 제일 괜찮아?,products-beauty-toothbrushes,여행·운동·뷰티,전동칫솔,확정,본인
+fashion-watches-best-automatic-watches,입문용 오토매틱 시계 브랜드 추천해 줘,products-fashion-watches,여행·운동·뷰티,오토매틱 시계,확정,본인
+vehicles-accessories-best-general,블랙박스 브랜드 순위 알려줘,products-vehicles-accessories,차량용품,블랙박스,확정,본인
+vehicles-accessories-best-general-4,차량용 휴대폰 거치대 추천해 줘,products-vehicles-accessories,차량용품,차량용 거치대,확정,본인
+strong-suction-car-vacuums,흡입력 센 차량용 청소기 뭐가 좋아?,products-vehicles-accessories,차량용품,차량용 청소기,확정,본인
+car-floor-mat-brands,자동차 바닥 매트 어느 브랜드가 좋아?,products-vehicles-accessories,차량용품,자동차 바닥 매트,확정,본인

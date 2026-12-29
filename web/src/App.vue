@@ -1,7 +1,8 @@
 <script setup>
-import { computed, ref, shallowRef, watch } from 'vue'
+import { computed, nextTick, ref, shallowRef, watch } from 'vue'
 import data from '@items'
 import Face from './Face.vue'
+import { findNames, guessItem, norm } from './match.js'
 import { askUrl, findMissed, followUp, josa, missRate, saidBy } from './pick.js'
 
 const { ais, items, preview } = data
@@ -27,22 +28,36 @@ const fromUrl = new URLSearchParams(location.search).get('ai')
 const me = ref(Math.max(0, ais.findIndex((a) => a.id === (fromUrl ?? savedAi() ?? 'gpt'))))
 const example = ref(!slugInUrl() && !fromUrl)
 
+// 붙여 넣은 답. 이 기기 안에서만 쓰고 어디에도 보내거나 저장하지 않는다.
+const text = ref('')
+const pasted = ref('')
+const picking = ref(!example.value)
+const resultBox = ref(null)
+const waiting = ref('') // 물건을 몰라서 사용자가 고르기를 기다리는 답
+// '소니 WF-1000XM6'이 있으면 '소니'는 따로 보여주지 않는다.
+const known = computed(() => {
+  const names = pasted.value ? namesIn(item.value) : []
+  return names.filter((a) => !names.some((b) => a !== b && norm(b).includes(norm(a))))
+})
+const namesIn = (i) => findNames(pasted.value, i.answers, i.item).map((n) => i.answers[n].name)
+
 const seen = ref([])
 const status = ref('')
+const note = ref('')
 watch(
-  [item, me],
+  [item, me, pasted],
   () => {
-    seen.value = item.value ? saidBy(item.value, me.value) : []
+    seen.value = !item.value ? [] : pasted.value ? namesIn(item.value) : saidBy(item.value, me.value)
     status.value = ''
   },
   { immediate: true },
 )
 
 const answered = computed(() => item.value.asked.includes(me.value))
-const result = computed(() => findMissed(item.value, me.value, seen.value))
+const result = computed(() => findMissed(item.value, pasted.value ? -1 : me.value, seen.value))
 const nextAi = computed(() => (result.value.next === null ? null : ais[result.value.next]))
-const editable = computed(() => item.value.answers.filter((a) => a.by.length > 1 || a.by.includes(me.value)))
-const pageUrl = computed(() => `${base}q/${item.value.slug}/?ai=${ais[me.value].id}`)
+const editable = computed(() => item.value.answers.filter((a) => a.by.length > 1 || seen.value.includes(a.name)))
+const pageUrl = computed(() => `${base}q/${item.value.slug}/${pasted.value ? '' : `?ai=${ais[me.value].id}`}`)
 
 function remember() {
   example.value = wrongUrl.value = false
@@ -51,10 +66,15 @@ function remember() {
 }
 function chooseItem(i) {
   item.value = i
+  if (waiting.value) {
+    pasted.value = waiting.value
+    waiting.value = note.value = ''
+  }
   remember()
 }
 function chooseAi(n) {
   me.value = n
+  pasted.value = waiting.value = ''
   remember()
   try {
     localStorage.setItem('missed:ai', ais[n].id)
@@ -62,6 +82,53 @@ function chooseAi(n) {
     // 저장할 수 없어도 계속 쓸 수 있다.
   }
 }
+async function check() {
+  const answer = text.value.trim()
+  if (!answer) {
+    note.value = '받은 답을 먼저 붙여 넣어 주세요.'
+    return
+  }
+  const guess = guessItem(answer, items)
+  pasted.value = guess ? answer : ''
+  waiting.value = guess ? '' : answer
+  if (guess) {
+    item.value = guess
+    group.value = guess.group
+    note.value = ''
+    remember()
+  } else {
+    picking.value = true
+    note.value = `어떤 물건의 답인지 찾지 못했어요. 지금은 물건 ${items.length}개만 알아요. 아래에서 골라 주세요.`
+    return
+  }
+  await nextTick()
+  resultBox.value?.scrollIntoView({ behavior: 'smooth' })
+}
+async function pasteNow() {
+  try {
+    text.value = await navigator.clipboard.readText()
+  } catch {
+    note.value = '바로 붙여 넣지 못했어요. 위 칸을 길게 눌러 붙여 넣어 주세요.'
+    return
+  }
+  check()
+}
+// 다른 앱의 공유 메뉴에서 받은 글. 서비스 워커가 잠깐 맡아 둔 것을 꺼내고 바로 지운다.
+async function takeShared() {
+  if (!new URLSearchParams(location.search).has('shared')) return
+  history.replaceState(null, '', base)
+  try {
+    const box = await caches.open('shared')
+    const got = await box.match('text')
+    await box.delete('text')
+    text.value = (await got?.text()) ?? ''
+    if (text.value) check()
+  } catch {
+    note.value = '공유한 글을 받지 못했어요. 복사해서 붙여 넣어 주세요.'
+  }
+}
+takeShared()
+
 function toggle(name) {
   seen.value = seen.value.includes(name) ? seen.value.filter((n) => n !== name) : [...seen.value, name]
 }
@@ -75,7 +142,8 @@ async function copy(text, done) {
 }
 async function share() {
   const url = new URL(pageUrl.value, location.href).href
-  const text = `${item.value.item} 추천, ${josa(ais[me.value].name, '이', '가')} 빼놓은 답 ${result.value.missed.length}개`
+  const who = pasted.value ? '내가 받은 AI 답이' : josa(ais[me.value].name, '이', '가')
+  const text = `${item.value.item} 추천, ${who} 빼놓은 답 ${result.value.missed.length}개`
   if (!navigator.share) return copy(`${text}\n${url}`, '복사했어요. 친구에게 붙여 넣어 주세요.')
   try {
     await navigator.share({ text, url })
@@ -89,7 +157,7 @@ async function share() {
   <p v-if="preview" class="preview">내부 확인용 미리보기입니다. 아직 확정하지 않은 질문이 들어 있어요.</p>
   <header>
     <a :href="base">AI가 빼놓은 답</a>
-    <h1>AI 한 곳에 물어보고 사려고요?<br />빼놓은 답부터 보세요</h1>
+    <h1>AI가 추천한 것만 보고 사려고요?<br />빠진 제품을 찾아 드려요</h1>
     <p v-if="items.length">
       물건 {{ items.length }}개를 확인하니, AI 한 곳은 여러 AI가 말한 답의 평균 {{ rate }}%를 빼놓았어요.
     </p>
@@ -98,7 +166,19 @@ async function share() {
   <main v-if="item">
     <p v-if="wrongUrl" class="notice">찾는 물건이 없어서 다른 물건을 보여드려요.</p>
 
-    <section class="ask">
+    <section class="paste">
+      <label for="answer">AI에게 받은 추천 답을 붙여 넣으세요</label>
+      <textarea id="answer" v-model="text" rows="5" placeholder="무선 이어폰은 아이폰이면 에어팟 프로 3, 갤럭시면…"></textarea>
+      <div class="go">
+        <button type="button" class="main" @click="text.trim() ? check() : pasteNow()">{{ text.trim() ? '빠진 제품 찾기' : '복사한 답 붙여 넣기' }}</button>
+        <button v-if="text" type="button" @click="text = pasted = waiting = note = ''">지우기</button>
+      </div>
+      <p class="status" role="status">{{ note }}</p>
+      <p class="safe">붙여 넣은 글은 이 기기에서만 확인하고, 보내거나 저장하지 않아요.</p>
+    </section>
+
+    <details class="ask" :open="picking" @toggle="picking = $event.target.open">
+      <summary>{{ pasted ? '물건이 다른가요? 직접 고르기' : '받은 답이 없나요? 물건과 AI 고르기' }}</summary>
       <h2>무엇을 사려고 하나요?</h2>
       <div class="tabs">
         <button v-for="g in groups" :key="g" type="button" :aria-pressed="g === group" @click="group = g">{{ g }}</button>
@@ -115,18 +195,19 @@ async function share() {
           <span>{{ ai.name }}</span>
         </button>
       </div>
-    </section>
+    </details>
 
-    <section class="result" aria-live="polite">
-      <p class="q"><b v-if="example">예시</b> “{{ item.text }}”</p>
+    <section v-if="!waiting" ref="resultBox" class="result" aria-live="polite">
+      <p v-if="pasted" class="q">{{ item.item }} 답으로 확인했어요. {{ known.length ? `답에서 찾은 제품: ${known.join(', ')}` : '이 답에서 아는 제품은 찾지 못했어요.' }}</p>
+      <p v-else class="q"><b v-if="example">예시</b> “{{ item.text }}”</p>
 
       <template v-if="result.missed.length">
         <div class="next">
-          <Face :i="me" />
-          <h2>{{ josa(ais[me].name, '이', '가') }} 빼놓은 답 {{ result.missed.length }}개</h2>
+          <Face v-if="!pasted" :i="me" />
+          <h2>{{ pasted ? '이 답에서 빠진 제품' : `${josa(ais[me].name, '이', '가')} 빼놓은 답` }} {{ result.missed.length }}개</h2>
         </div>
-        <p v-if="!answered">이번 주 이 질문에는 {{ ais[me].name }}의 답이 없어서 모두 빼놓은 것으로 보여요.</p>
-        <p>AI 두 곳 이상이 말한 답 {{ result.total }}개 중 {{ result.missed.length }}개가 빠졌어요.</p>
+        <p v-if="!pasted && !answered">이번 주 이 질문에는 {{ ais[me].name }}의 답이 없어서 모두 빼놓은 것으로 보여요.</p>
+        <p>AI 6곳에 같은 질문을 했을 때 두 곳 이상이 말한 {{ result.total }}개 중 {{ result.missed.length }}개가 빠졌어요.</p>
         <ul class="found">
           <li v-for="a in result.missed" :key="a.name">
             <a :href="askUrl('naver', a.name)" target="_blank" rel="noopener">{{ a.name }}</a>
@@ -135,7 +216,9 @@ async function share() {
           </li>
         </ul>
         <div class="go">
-          <a class="main" :href="askUrl(ais[me].id, followUp(item, result.missed))" target="_blank" rel="noopener"
+          <button v-if="pasted" type="button" class="main"
+            @click="copy(followUp(item, result.missed), '복사했어요. 쓰던 AI 대화창에 붙여 넣어 주세요.')">빠진 제품까지 비교해 달라고 복사하기</button>
+          <a v-else class="main" :href="askUrl(ais[me].id, followUp(item, result.missed))" target="_blank" rel="noopener"
             @click="copy(followUp(item, result.missed), ais[me].id === 'navertab' ? '복사했어요. 네이버 검색에서 AI 탭을 눌러 주세요.' : '복사했어요. 새 창에 붙여 넣어 주세요.')">빼놓은 답까지 {{ ais[me].name }}에 비교 부탁하기</a>
           <button type="button" @click="share">공유하기</button>
         </div>

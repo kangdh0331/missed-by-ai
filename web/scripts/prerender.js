@@ -37,7 +37,7 @@ function page(title, desc, path, body) {
 }
 
 const links = items.map((i) => `<li><a href="${base}q/${i.slug}/">${esc(i.item)}</a></li>`).join('')
-const how = 'AI 한 곳에 물어보고 사려는 순간, 다른 AI들은 말했는데 그 AI가 빼놓은 답을 바로 보여드려요.'
+const how = 'AI에게 받은 추천 답을 붙여 넣으면, 다른 AI들은 말했는데 그 답에서 빠진 제품을 찾아 드려요.'
 const source = (path = '') => `<p><a href="https://www.genrank.com/${path}">출처: GenRank.com</a></p>`
 
 writeFileSync(

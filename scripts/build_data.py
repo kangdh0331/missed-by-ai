@@ -44,6 +44,17 @@ def show_name(name, aliases):
     return max(korean, key=lambda a: (korean[a], len(a), a)) if korean else bare(name)
 
 
+def also(names, official, ids, shown):
+    """붙여 넣은 글에서 이 답을 찾을 때 쓸 다른 표기. 띄어쓰기와 기호만 다른 것은 뺀다."""
+    out, seen = [], {re.sub(r"[\W_]", "", shown).lower()}
+    for n in [*names, *(html.unescape(x) for i in ids for x in official.get(i, []))]:
+        key = re.sub(r"[\W_]", "", n).lower()
+        if key and key not in seen:
+            seen.add(key)
+            out.append(n)
+    return out
+
+
 def read_csv(path):
     if not path.exists():
         return []
@@ -67,11 +78,20 @@ def make_item(row, result, order, official, same):
     answers = []
     for i, a in found.items():
         name = a["names"].get(i) or next(iter(a["names"].values()))
+        shown = show_name(name, [html.unescape(x) for x in official.get(i, [])])
         answers.append({
-            "name": show_name(name, [html.unescape(x) for x in official.get(i, [])]),
+            "name": shown,
+            "_full": name,
             "by": sorted(order.index(m) for m in a["by"]),
+            "also": also(a["names"].values(), official, a["names"], shown),
             "_rank": sum(a["ranks"]) / len(a["ranks"]),
         })
+    same_name = Counter(a["name"] for a in answers)
+    for a in answers:
+        if same_name[a["name"]] > 1:
+            a["name"] = a["_full"]
+    for a in answers:
+        del a["_full"]
     answers.sort(key=lambda a: (-len(a["by"]), a.pop("_rank"), a["name"]))
     asked = sorted(order.index(m) for m in {r["model_id"] for r in ok})
     if len(asked) < 4 or sum(len(a["by"]) > 1 for a in answers) < 3:
