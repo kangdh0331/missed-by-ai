@@ -1,0 +1,31 @@
+# 비밀 키
+.env
+.env.*
+!.env.example
+
+# API 원본 응답 (공개 금지)
+data/raw/
+
+# Node / Vite
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# 기타
+.DS_Store
+Thumbs.db
+~$*
+
+# 이전 주제 자료
+data/menus.csv
+
+# 확정 전 질문으로 만든 미리보기 데이터
+web/data/items.preview.json
+
+# 내부 작업 메모
+CLAUDE.md

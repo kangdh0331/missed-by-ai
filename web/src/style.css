@@ -1,0 +1,67 @@
+:root { color-scheme: light; --sun: #ffd02b; --ink: #1d1b16; --blue: #2447e6; --rest: #dcd8cc; }
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font: 16px/1.55 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+h1, h2, h3, header a, .main, .go button { font-family: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 400; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.preview, header, .notice, .ask, .result, .none, footer { padding-inline: max(20px, calc((100vw - 680px) / 2)); }
+.preview { background: var(--ink); color: #fff; font-size: 14px; padding-block: 8px; }
+
+header { background: var(--sun); padding-block: 14px 24px; }
+header a { font-size: 18px; text-decoration: none; display: inline-block; padding-block: 6px; }
+h1 { font-size: clamp(27px, 7.6vw, 46px); line-height: 1.2; margin: 10px 0 8px; }
+.notice { padding-top: 16px; }
+
+.ask { padding-block: 24px; }
+.ask h2 { font-size: 22px; margin-bottom: 10px; }
+.ask .faces { margin-top: 4px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 10px; }
+.tabs button { border: 0; background: none; padding: 0; min-height: 44px; border-bottom: 3px solid transparent; }
+.tabs [aria-pressed='true'] { border-color: var(--ink); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 44px; padding: 6px 14px; border: 2px solid var(--rest); border-radius: 22px; background: #fff; text-align: left; }
+.chips [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chips + h2 { margin-top: 28px; }
+
+.faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.faces button { display: flex; flex-direction: column; align-items: center; border: 2px solid transparent; border-radius: 14px; background: none; padding: 6px 2px 8px; font-size: 14px; line-height: 1.25; }
+.faces [aria-pressed='true'] { border-color: var(--ink); background: #fff3c4; font-weight: 700; }
+svg { width: 100%; max-width: 84px; display: block; }
+svg .arm { transform-origin: 62px 62px; transform: rotate(150deg); transition: transform 0.25s; }
+svg.on .arm { transform: none; }
+
+.result { background: #fff3c4; padding-block: 24px 28px; }
+.q { margin-bottom: 12px; }
+.q b { background: var(--ink); color: #fff; font-size: 13px; padding: 2px 8px; border-radius: 6px; margin-right: 4px; }
+.next { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.next svg { flex: none; width: 88px; max-width: 88px; }
+.next h2, .enough { font-size: clamp(28px, 7.6vw, 40px); line-height: 1.15; }
+.enough { margin-bottom: 10px; }
+.found { margin-top: 12px; }
+.found li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; border-bottom: 1px solid #e3cf7d; font-size: 17px; }
+.found a { padding-block: 11px; }
+.found small { font-size: 14px; }
+.dots { display: flex; gap: 3px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #e3cf7d; }
+.dots .hit { background: var(--blue); }
+.more { margin-top: 14px; }
+summary { cursor: pointer; min-height: 44px; padding-block: 10px; }
+details p { margin-bottom: 10px; }
+.go { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.go > * { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 20px; border-radius: 12px; font-size: 18px; border: 2px solid var(--ink); background: #fff; text-align: center; }
+.go .main { flex: 1 1 260px; background: var(--blue); border-color: var(--blue); color: #fff; text-decoration: none; }
+.status:not(:empty) { margin-top: 10px; }
+.edit { margin-top: 14px; border-top: 1px solid #e3cf7d; }
+
+.none { padding-block: 40px; }
+footer { background: var(--ink); color: #fff; font-size: 14px; padding-block: 24px 40px; }
+footer p + p { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,83 @@
+﻿item,entity_id,name,same_as,same_as_name,checked_by
+무선청소기,33d5b358-102b-4b49-816d-83d23700c2d4,삼성 BESPOKE AI 제트 Lite,dca96f18-aaaf-4421-94ed-c85457e2c76d,삼성 비스포크 제트 AI Lite,본인
+무선청소기,b047b14f-8067-4a78-aad3-f0a8dc57c2b5,삼성 Bespoke Jet AI,4b31aa3d-261f-4b72-891e-21ea7dec20d4,삼성 비스포크 AI 제트 시리즈,본인
+무선청소기,19b7ab09-baa1-49b7-af64-c97bee4f64cd,비브르 스톰파워 V50,744818c4-c910-4267-a01d-cb818af9c899,비브르 V50,본인
+공기청정기,4d5c3d66-b864-48c2-afa7-09567637aba6,LG전자 퓨리케어360˚ Hit AS186HWWA,f17c01f1-7c4a-46f4-9007-cf18419de259,LG 퓨리케어 360° Hit,본인
+공기청정기,69c7f9b4-fafa-4b4d-9ced-9f6ee55c3e6c,LG 퓨리케어 360˚ Hit AS156HWWC,f17c01f1-7c4a-46f4-9007-cf18419de259,LG 퓨리케어 360° Hit,본인
+공기청정기,0a67c360-4795-4018-b226-f21139c3fde1,삼성 블루스카이 5500 60㎡ 어스 브라운 공기청정기 AP70F06103RTD,558eb45c-6102-439b-9e97-aeabd6895064,삼성 블루스카이 5500,본인
+공기청정기,68bcf220-bfd4-4f46-b796-382cbf7245f6,쿠쿠전자 인스퓨어 T8700 AC-17T20FWH,2a91c7de-df62-484d-bc37-ecabd16524f3,쿠쿠 T8700,본인
+공기청정기,7608f847-c6d5-4958-8cff-fb1003c8fd06,샤오미 스마트 기화식 가습기 3세대,제외,,본인
+제습기,8797a3d9-93b6-4e3c-a97c-d4d658fb43c2,LG전자,228ed4db-512e-45e8-bb1f-1636a8ed4016,LG 휘센,본인
+제습기,66f236fa-78c8-4682-9788-9d63d4f88970,위닉스,52cfa76a-bc74-4644-bff4-2abfbd1e389a,위닉스 뽀송 제습기 제품군,본인
+제습기,cbbbbd95-9010-4a39-a498-d5cb1411e740,위닉스 뽀송 인버터,52cfa76a-bc74-4644-bff4-2abfbd1e389a,위닉스 뽀송 제습기 제품군,본인
+제습기,1e8343f9-f234-4770-baad-be5e1a9661f1,삼성,c3e7a21a-e944-438b-acd0-09ec23793a60,Samsung Electronics,본인
+제습기,8ba69f9f-b095-429f-9150-cd4ee0989eb6,신일전자,3bf45eb6-b42f-4c9f-a206-c033100e5539,신일,본인
+제습기,7ab64310-55ec-4c29-a31f-fd331067a064,Cuckoo Electronics,5ce2e4b5-0d63-413e-89ea-cefd44ab039c,쿠쿠,본인
+제습기,3741a980-1ef5-490b-9af4-799c8ac156b5,SmartThings,제외,,본인
+제습기,45260d74-a044-4cb2-98d4-3db217269c5d,LG ThinQ,제외,,본인
+창문형 에어컨,1e8343f9-f234-4770-baad-be5e1a9661f1,삼성,c3e7a21a-e944-438b-acd0-09ec23793a60,Samsung Electronics,본인
+창문형 에어컨,3741a980-1ef5-490b-9af4-799c8ac156b5,SmartThings,제외,,본인
+창문형 에어컨,45260d74-a044-4cb2-98d4-3db217269c5d,LG ThinQ,제외,,본인
+정수기,8675c122-846c-4f61-8fb2-b974eb77c64c,쿠쿠홈시스,7ab64310-55ec-4c29-a31f-fd331067a064,Cuckoo Electronics,본인
+정수기,dfae91e2-7f5c-40db-be3b-2ad7012f6f05,SK인텔릭스,1a9d5221-0d86-4430-a9f6-68ce1c5183e4,SK매직,본인
+얼음정수기,b79eb60f-a078-48d2-aeb3-a6ba757f4242,코웨이 아이콘 미니 (CHPI-7430N),5eb26820-9725-4236-9125-b92023e6851c,코웨이 아이콘 얼음정수기 미니,본인
+얼음정수기,d1eb5fb5-d915-49b2-b18a-2cb967b43ba0,제로 100 슬림 얼음정수기,4129c7d2-7aad-45ad-a05e-413b05f53550,쿠쿠 제로100 슬림,본인
+얼음정수기,2cc01f66-8e27-440f-8156-6c6eac2a3339,쿠쿠 제로100 슬림 얼음정수기 (CP-AHS100H),4129c7d2-7aad-45ad-a05e-413b05f53550,쿠쿠 제로100 슬림,본인
+에어프라이어,272d30ae-2541-4172-9556-54a78aeae171,보아르 23L 에어프라이어,2cff4802-280a-476a-94a9-d147068a9b02,보아르 에이블 듀얼 대용량 에어프라이어 23L,본인
+에어프라이어,4c051e8e-a57a-4818-a3df-5aa2563fda15,리빙웰 올스텐 오븐형 30L,26ff6a7e-1559-49a1-8bae-c8ba350ec71a,리빙웰 30L 특대용량 (AF300),본인
+음식물처리기,b19b5259-b204-4217-82a2-acc71ac02932,미닉스 맥스,26f532fb-2086-4534-9af2-85f39b75bc42,미닉스 더플렌더 MAX,본인
+음식물처리기,8c5bd31e-af8f-45ed-86b7-77879fceedc0,바리미 GL-005LW,7f1e1048-eee5-45e5-80e1-d2135ad69741,바리미 미생물 처리기,본인
+음식물처리기,2ef332a2-9508-4a85-bfe8-5bbc67c86b1f,바리미 미생물 음식물 처리 처리기 미생물 음식물 처리기 가정용 1인 가구 GL-005LW,7f1e1048-eee5-45e5-80e1-d2135ad69741,바리미 미생물 처리기,본인
+음식물처리기,572439c1-d7c9-415b-a934-bfcc9b1f21e8,보국,646d6d5b-8563-417d-ba82-e13c2c62ed16,보국 가정용 음식물처리기,본인
+식기세척기,591a0a82-a753-4382-a1db-cdbcff56f480,삼성 비스포크 DW80F71Y1UEW,306152e4-b22f-4b38-a4a0-b9cb93d68488,삼성 BESPOKE AI 12인용 DW80F71Y1UEWS,본인
+식기세척기,5a4bdc24-18c4-46a2-b868-84087f17374e,LG 디오스 오브제컬렉션 DUE4BGE 식기세척기,a63ece17-7cff-469b-8afb-2a00470e5d53,LG 디오스 오브제컬렉션 1등급 스팀 (DUE4BGL1E),본인
+식기세척기,6718eb0e-6db4-41ba-8391-d2dd86ef812c,LG 디오스 오브제컬렉션 식기세척기 DUE1BGL1E,86102c50-0c9a-477e-9fe1-f39ddab5adcf,LG 디오스 오브제컬렉션 12인용 (DUE1BGL1E 등 스팀 기본형 시리즈),본인
+식기세척기,402497d5-e72d-4cae-82b0-6fdb825198d8,DUE1BGLE,86102c50-0c9a-477e-9fe1-f39ddab5adcf,LG 디오스 오브제컬렉션 12인용 (DUE1BGL1E 등 스팀 기본형 시리즈),본인
+식기세척기,3741a980-1ef5-490b-9af4-799c8ac156b5,SmartThings,제외,,본인
+의류관리기,c8f21bf5-86d4-4d18-bfb6-829e1def7719,LG 스타일러 오브제컬렉션,67a2fc30-2941-4eda-a8d1-1961a55078b0,LG전자 스타일러,본인
+의류관리기,c33e6591-4c03-40a6-9fa5-8b1adf020fe7,LG전자 오브제컬렉션 2026 스타일러 트루스팀 SC5MBR42S,67a2fc30-2941-4eda-a8d1-1961a55078b0,LG전자 스타일러,본인
+의류관리기,40023b33-180f-48e0-a6e2-c6105d10d7ac,LG 스타일러 오브제컬렉션 3벌 (2026 NEW) SC3GVE,67a2fc30-2941-4eda-a8d1-1961a55078b0,LG전자 스타일러,본인
+의류관리기,4d226dca-3c5e-4e72-ab54-75654a263dbf,삼성 비스포크 AI 에어드레서,21df1b2f-5e77-4f9f-b960-f436cad7b5cf,삼성 에어드레서,본인
+의류관리기,fba651e3-841b-41d9-9abf-d62094e4607c,삼성 에어드레서 DF24CB9900DR,21df1b2f-5e77-4f9f-b960-f436cad7b5cf,삼성 에어드레서,본인
+의류관리기,928a9d41-3eac-48cb-b7ab-9033aad3db23,삼성 스타일러 에어드레서 DF18CG3100TR,21df1b2f-5e77-4f9f-b960-f436cad7b5cf,삼성 에어드레서,본인
+의류관리기,79fa948b-ee4d-4068-a7b8-83d7bcd2622d,다나와,제외,,본인
+캡슐 커피머신,28a72441-fd72-41d7-80e0-253d4e04cf77,에센자미니 C30,0621d871-9159-44b9-8cfe-7b11d27c643e,네스프레소 에센자 미니,본인
+캡슐 커피머신,f7b01f80-1a61-4185-9fda-ccd5a0c33444,샤오미 SCISHARE 시리즈,28e295d9-5b7a-4a95-87a7-ddb68adca9fc,SCISHARE,본인
+캡슐 커피머신,c83a86dd-bf92-4bf4-a378-86f37b009d3b,Costco,제외,,본인
+무선 이어폰,41c19005-80fb-4021-96b8-fa47d73c4219,애플 에어팟 프로,40d556cf-af22-46d8-9072-74c16fa5962c,에어팟 프로,본인
+노이즈 캔슬링 헤드폰,034660a6-c854-426a-a2e0-2f65e5e98af8,Bose QuietComfort Ultra Headphones (2세대),d609af77-008d-41fa-a592-84bd60918456,Bose QuietComfort Ultra Headphones (2nd Gen),본인
+노이즈 캔슬링 헤드폰,c4d6153e-3c18-45d9-bb06-247db201a47b,앤커 사운드코어 Space Q45,cfd2bafe-237a-4b11-bf3c-2e0a9423ac91,Soundcore Space Q45,본인
+노이즈 캔슬링 헤드폰,342ec0d5-3e9e-4903-a8a1-5daca1045470,앤커 스페이스2,643f83b4-619d-410e-aa80-4450e672057c,앤커 사운드코어 스페이스2,본인
+태블릿,90c1e894-c123-40cb-9dee-eddc9e2ef906,Lenovo Legion Y700 (4th Gen),c0a809c8-14a1-489e-8a12-41a459fe141f,레노버 리전 Y700 시리즈,본인
+태블릿,9c2d6c42-5e07-4cd1-95e6-0a85dbce5648,갤럭시 탭 A11+ Wi‑Fi 128GB,5f56d598-85c4-46d4-a90f-9759b2a3df37,Galaxy Tab A11+,본인
+태블릿,bf7dc917-2df2-4866-8ac8-753a37a5c63f,아이뮤즈 뮤패드 K11 LTE,01a0a5c6-63a5-4a92-a08e-c6d2fd850b0f,아이뮤즈 뮤패드 K11,본인
+대학생 노트북,a3293083-9bd8-4d06-a384-99b1ff2c434a,LG 그램 AI 2026,be604834-d6eb-4933-8a6c-98553684a8b4,LG 그램 AI,본인
+대학생 노트북,c49d70c1-8e44-45fe-acab-a6bbaf77b77f,Samsung Galaxy Book6 series,9b819a04-fd4e-4103-ac9a-47f0cd7d9e4d,갤럭시 북6,본인
+대학생 노트북,1544b245-77aa-4d68-b295-80e722fe6562,New 갤럭시 북6 14형,9b819a04-fd4e-4103-ac9a-47f0cd7d9e4d,갤럭시 북6,본인
+대학생 노트북,5100d0b3-df7e-4950-aac2-056c2bc6b7b0,애플스토어,제외,,본인
+대학생 노트북,e42f1935-1f98-4f66-8f65-44ee6e28fffd,애플 교육 할인 스토어,제외,,본인
+대학생 노트북,61cdded0-f5b6-48e4-9014-e341b287d795,삼성 갤럭시 캠퍼스 (갤캠스),제외,,본인
+대학생 노트북,2a8350ed-c201-48b8-8717-6d9aeeacc279,LG전자 아카데미,제외,,본인
+게이밍 노트북,c9b4c1ab-2ed0-4858-bc52-7480a9e4f0de,HP 오멘 16-ap0117AX,eaca9c09-bdd8-49df-b643-84effbc902a1,HP 오멘 16,본인
+게이밍 노트북,a9b45de8-f6c9-4ba2-b157-9bb6c546bd41,ASUS TUF Gaming A16 FA608UM-QT043,cb84cf9b-a364-4220-92f5-5af7984c62df,ASUS TUF Gaming A16,본인
+게이밍 노트북,d2fdd30c-a81b-4f3d-8dd4-7119fe24dbd0,ASUS TUF Gaming A16 FA608PP-QT028,cb84cf9b-a364-4220-92f5-5af7984c62df,ASUS TUF Gaming A16,본인
+게이밍 노트북,68d4e1be-b442-4c0c-a5ae-d8c2309e9d23,레노버 LOQ 15AHP11,4ece2e5f-f53a-437d-bfcf-a5f48c3eca7e,Lenovo LOQ 15,본인
+스마트워치,37f1e77e-633b-44b9-9343-cf947751f993,Garmin Forerunner series,2ed115bf-1bc0-4726-8367-6cc4d9a9eed0,가민 포러너 (Garmin Forerunner 165),본인
+버티컬 마우스,aaea5ed6-26e7-41e7-aff1-423b4ecb06dd,Lift 왼손용,0740c905-d24e-476a-8e10-d9e80f741b08,Lift,본인
+모션베드,591dc909-cd4e-4f64-af5c-3c0f70db0e50,오키멧 (OKIMET),d24d4829-31b6-41ed-89a4-0f16c2e0ba94,오키멧,본인
+모션베드,f5290fe4-1538-4d99-9be6-535444039e3a,일리 (모션베드 브랜드),d75e0d26-f6ff-4fa5-b002-9577ab7e2a0f,일리 (ILLY),본인
+절충형 유모차,7d27f361-17b4-4009-8730-badf51e2422b,부가구,15407aba-3e1d-4f1b-a623-b28b66c0e558,부가부,본인
+입문용 러닝화,1205cf91-bb89-4d36-b89d-1f79fe4f1f65,아식스 젤 카야노 32,e098f4ab-b724-4655-80db-4c086db110d3,아식스 젤 카야노 시리즈,본인
+입문용 러닝화,1a826522-3ae6-4e2b-8bf7-b46922a262b2,아식스 젤 카야노,e098f4ab-b724-4655-80db-4c086db110d3,아식스 젤 카야노 시리즈,본인
+입문용 러닝화,06f6e269-2927-42b4-9d13-b0721ca5475c,ABC마트,제외,,본인
+등산화,1c3fbde6-50d3-4e58-9efa-48abd441155c,살로몬 X 울트라 5 와이드 GTX,5b380c52-e86a-4daf-a42f-b7f98fca3421,살로몬 X 울트라 5 GTX,본인
+등산화,cd10377c-ba1c-40e9-964b-49ad02a52fad,순이의신발장 다이얼 트레킹화,제외,,본인
+효도폰,5a59fa38-091a-4d8f-b75d-5885d8cda9c0,KT,제외,,본인
+효도폰,77de7f04-b21a-4100-ba97-08eb11e33fc2,SK텔레콤,제외,,본인
+효도폰,cff7db33-fa9c-4eb5-a6e6-d42998dc2ebb,LG유플러스,제외,,본인
+효도폰,a312e8a9-4880-4b92-a68d-1a26cd068ac4,쿠팡,제외,,본인
+효도폰,e21973a4-105e-4114-bc2a-0516b10f7169,갤럭시,제외,,본인
+캐리어,8797a3d9-93b6-4e3c-a97c-d4d658fb43c2,LG전자,제외,,본인
+캐리어,1e8343f9-f234-4770-baad-be5e1a9661f1,삼성,제외,,본인
+캐리어,61b059f0-de35-4f3c-956c-0bb36b4f61f1,위니아,제외,,본인
+캐리어,63b3522b-5503-44d1-8add-37a1029de58f,오텍캐리어,제외,,본인
