@@ -1,11 +1,10 @@
 """빼놓은 답을 보여주는 것이 정말 도움이 되는지 확인한다. 지난주 답으로 만들고 이번 주 답으로 채점한다.
 
-python scripts/check_benefit.py 2026-12-20   # 지난주 답변이 없으면 받는다 (질문 1개마다 1회)
+python scripts/check_benefit.py 2026-12-20   # 받아 둔 답만 쓴다. 지난주 답은 fetch.py previous로 먼저 받는다
 """
 import json
 import sys
 
-import fetch
 from build_data import ROOT, read_csv
 
 
@@ -34,17 +33,15 @@ def main(argv):
     now = max(p.parent.name for p in raw.glob("*/models.json"))
     same = {e["entity_id"]: e["same_as"] for e in read_csv(ROOT / "data" / "aliases.csv") if e["same_as"]}
     rows = [r for r in read_csv(ROOT / "data" / "questions.csv") if r["status"] != "제외"]
-    key = fetch.load_key()
+    none = []
     total = alone = picked = anyone = listed = strong = again = used = 0
     for row in rows:
         slug = row["slug"]
-        try:
-            old = fetch.cached_get(before, f"answers/{slug}", f"/questions/{slug}/results", key, week=before)
-        except fetch.ApiError as e:
-            if "NOT_FOUND" not in str(e) and "WEEK_NOT_MEASURED" not in str(e):
-                raise
-            print(f"지난주 답 없음: {row['item']}")
+        file = raw / before / "answers" / f"{slug}.json"
+        if not file.exists():
+            none.append(row["item"])
             continue
+        old = json.loads(file.read_text(encoding="utf-8"))
         used += 1
         old = names_by_ai(old, same)
         new = names_by_ai(json.loads((raw / now / "answers" / f"{slug}.json").read_text(encoding="utf-8")), same)
@@ -63,6 +60,11 @@ def main(argv):
             alone += len(missed)
             picked += sum(choice not in a for a in missed.values())
             anyone += sum(sum(o not in a for o in others) / len(others) for a in missed.values())
+    if not used:
+        print(f"{before} 주 답이 없습니다. python scripts/fetch.py previous를 먼저 실행하세요.")
+        return 1
+    if none:
+        print(f"지난주 답이 없어 뺀 물건 {len(none)}개: {', '.join(none)}")
     print(f"질문 {used}개. {before} 주 답으로 만들어 {now} 주 답으로 채점")
     print(f"놓친 답: 한 곳에만 묻기 {alone / total:.1%}")
     print(f"  빼놓은 답 목록 보기 {listed / total:.1%}")
@@ -71,4 +73,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))
