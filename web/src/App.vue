@@ -286,7 +286,7 @@ async function share() {
     <a :href="base">AI가 빼놓은 답</a>
     <h1>AI가 추천한 것만 보고 사려고요?<br />빠진 제품을 찾아 드려요</h1>
     <p v-if="items.length">
-      물건 {{ items.length }}개를 확인하니, AI 한 곳은 여러 AI가 말한 답의 평균 {{ rate }}%를 빼놓았어요.
+      물건 {{ items.length }}개를 확인하니, AI 한 곳은 여러 AI가 말한 답의 평균 {{ rate }}%&NoBreak;를 빼놓았어요.
     </p>
   </header>
 
@@ -352,7 +352,7 @@ async function share() {
         </div>
         <p v-if="!pasted && !answered">이번 주 이 질문에는 {{ ais[me].name }}의 답이 없어서 모두 빼놓은 것으로 보여요.</p>
         <p>AI 6곳에 같은 질문을 했을 때 두 곳 이상이 말한 {{ result.total }}개{{ pasted && !mine.list.length ? '예요.' : ` 중 ${result.missed.length}개가 빠졌어요.` }}</p>
-        <p class="from">{{ day(item.week) }} 주 측정 · <a :href="sourceUrl(item)" target="_blank" rel="noopener">출처: GenRank.com 원문 질문</a></p>
+        <p class="from">{{ day(item.week) }} 주 측정 <a :href="sourceUrl(item)" target="_blank" rel="noopener">출처: GenRank.com 원문 질문</a></p>
         <ul class="found">
           <li v-for="a in result.missed" :key="a.name">
             <span class="name"><a :href="askUrl('naver', a.name)" target="_blank" rel="noopener">{{ a.name }}</a> <b v-if="a.new">이번 주 새로 나옴</b></span>
@@ -371,7 +371,7 @@ async function share() {
       <template v-else>
         <h2 class="enough">빼놓은 답이 없어요</h2>
         <p>AI 두 곳 이상이 말한 답 {{ result.total }}개를 이미 다 들었어요. 더 묻지 않아도 괜찮아요.</p>
-        <p class="from">{{ day(item.week) }} 주 측정 · <a :href="sourceUrl(item)" target="_blank" rel="noopener">출처: GenRank.com 원문 질문</a></p>
+        <p class="from">{{ day(item.week) }} 주 측정 <a :href="sourceUrl(item)" target="_blank" rel="noopener">출처: GenRank.com 원문 질문</a></p>
         <div class="go">
           <button v-if="asking.length || mine.alone.length" type="button" class="main"
             @click="copy(followUp(item, asking, mine.alone), '복사했어요. 쓰던 AI 대화창에 붙여 넣어 주세요.')">{{ asking.length ? `담은 ${asking.length}개도 비교해 달라고 복사하기` : '한 곳만 말한 제품 확인해 달라고 복사하기' }}</button>
@@ -394,7 +394,7 @@ async function share() {
             <small>{{ a.by.length }}곳{{ a.by.length === 1 ? '만' : '이' }} 말함<span v-if="a.was">지난주 {{ a.was }}곳</span></small>
           </li>
         </ul>
-        <p v-if="mine.alone.length">AI 한 곳만 말한 제품이 {{ mine.alone.length }}개 있어요.{{ kept[0]?.ais === 1 ? ` 이런 답은 일주일 뒤 ${kept[0].rate}%만 다시 나왔어요.` : '' }} 위 버튼으로 복사하면 지금 파는 제품이 맞는지도 함께 물어봐요.</p>
+        <p v-if="mine.alone.length">AI 한 곳만 말한 제품이 {{ mine.alone.length }}개 있어요.{{ kept[0]?.ais === 1 ? ` 이런 답은 일주일 뒤 ${kept[0].rate}%\u2060만 다시 나왔어요.` : '' }} 위 버튼으로 복사하면 지금 파는 제품이 맞는지도 함께 물어봐요.</p>
       </div>
 
       <p v-if="item.gone" class="gone">
@@ -404,7 +404,7 @@ async function share() {
 
       <details v-if="rare.length" class="edit rare">
         <summary>더 다양한 답 보기: AI 한 곳만 말한 {{ rare.length }}개</summary>
-        <p>한 곳만 말한 답이라 틀린 이름이 섞일 수 있어요.{{ kept[0]?.ais === 1 ? ` 이런 답은 일주일 뒤 ${kept[0].rate}%만 다시 나왔어요.` : '' }} 눌러서 찾아보고, 궁금한 것은 담아서 함께 비교해 보세요.</p>
+        <p>한 곳만 말한 답이라 틀린 이름이 섞일 수 있어요.{{ kept[0]?.ais === 1 ? ` 이런 답은 일주일 뒤 ${kept[0].rate}%\u2060만 다시 나왔어요.` : '' }} 눌러서 찾아보고, 궁금한 것은 담아서 함께 비교해 보세요.</p>
         <ul class="found">
           <li v-for="a in allRare ? rare : rare.slice(0, FEW)" :key="a.name">
             <a :href="askUrl('naver', a.name)" target="_blank" rel="noopener">{{ a.name }}</a>
@@ -426,15 +426,15 @@ async function share() {
     </section>
 
     <section v-if="kept.length > 1" class="facts">
-      <h2>AI {{ kept[0].ais }}곳만 말한 답은<br />일주일 뒤 {{ kept[0].rate }}%만 다시 나왔어요</h2>
-      <p>{{ kept.at(-1).ais }}곳{{ kept.at(-1).ais === 4 ? ' 이상이' : '이' }} 말한 답은 {{ kept.at(-1).rate }}%가 다시 나왔어요. GenRank.com이 물건 {{ facts.items }}개를 AI 6곳에 두 주 연속 똑같이 물은 답으로 셌어요.</p>
+      <h2>AI {{ kept[0].ais }}곳만 말한 답은<br />일주일 뒤 {{ kept[0].rate }}%&NoBreak;만 다시 나왔어요</h2>
+      <p>{{ kept.at(-1).ais }}곳{{ kept.at(-1).ais === 4 ? ' 이상이' : '이' }} 말한 답은 {{ kept.at(-1).rate }}%&NoBreak;가 다시 나왔어요. GenRank.com이 물건 {{ facts.items }}개를 AI 6곳에 두 주 연속 똑같이 물은 답으로 셌어요.</p>
       <dl>
         <div v-for="k in kept" :key="k.ais">
           <dt>{{ k.ais }}곳{{ k.ais === 4 ? ' 이상' : '' }}</dt>
           <dd><i :style="{ width: `${k.rate}%` }" /><span>{{ k.rate }}%</span></dd>
         </div>
       </dl>
-      <p v-if="sameAi">같은 AI도 지난주에 말한 답의 {{ sameAi }}%만 다시 말했어요. 그래서 한 번 받은 답만 보고 사면 놓치는 제품이 생겨요.</p>
+      <p v-if="sameAi">같은 AI도 지난주에 말한 답의 {{ sameAi }}%&NoBreak;만 다시 말했어요. 그래서 한 번 받은 답만 보고 사면 놓치는 제품이 생겨요.</p>
       <details>
         <summary>어떻게 셌나요?</summary>
         <p>{{ day(facts.before) }} 주와 {{ day(facts.now) }} 주에 같은 질문을 한 GenRank.com 답변을 견줬어요.

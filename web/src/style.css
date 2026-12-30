@@ -11,6 +11,9 @@ body {
 }
 h1, h2, h3, header a, .main, .go button { font-family: 'Jua', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-weight: 400; }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
+/* 마지막 줄에 한 낱말만 남지 않게 한다. */
+h1, h2, label, summary, button, .main { text-wrap: balance; }
+p { text-wrap: pretty; }
 ul { list-style: none; }
 a { color: inherit; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -21,7 +24,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 header { background: var(--sun); padding-block: 14px 24px; }
 header a { font-size: 18px; text-decoration: none; display: inline-block; padding-block: 8px; }
-h1 { font-size: clamp(27px, 7.6vw, 46px); line-height: 1.2; margin: 10px 0 8px; }
+h1 { font-size: clamp(24px, 6.9vw, 46px); line-height: 1.2; margin: 10px 0 8px; }
 .notice { padding-top: 16px; }
 
 .paste { padding-block: 24px 8px; }
@@ -50,6 +53,8 @@ input { min-height: 48px; margin-bottom: 6px; appearance: none; background: #fff
 
 .faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .faces button { display: flex; flex-direction: column; align-items: center; border: 2px solid transparent; border-radius: 14px; background: none; padding: 6px 2px 8px; font-size: 14px; line-height: 1.25; }
+/* 내린 팔이 그림 아래로 나와서 이름을 가리지 않게 한다. */
+.faces svg { margin-bottom: 10px; }
 .faces [aria-pressed='true'] { border-color: var(--ink); background: #fff3c4; font-weight: 700; }
 svg { width: 100%; max-width: 84px; display: block; overflow: visible; }
 svg .arm { transform-origin: 62px 62px; transform: rotate(150deg); transition: transform 0.25s; }
@@ -76,7 +81,7 @@ main.first { display: flex; flex-direction: column; }
 .dots .hit { background: var(--blue); }
 .found small { padding-block: 9px; line-height: 1.4; }
 .found small span { display: block; }
-.from { font-size: 14px; }
+.from { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; font-size: 14px; }
 .from a { display: inline-block; padding-block: 10px; }
 .gone { margin-top: 14px; border-top: 1px solid #e3cf7d; padding-top: 12px; }
 .gone b, .gone > span { display: block; }
@@ -124,7 +129,6 @@ footer p + p { margin-top: 6px; }
   header { padding-block: 6px 18px; }
   h1 { margin-block: 4px 6px; }
   .paste { padding-top: 18px; }
-  /* 갈래는 한 줄로 두고 옆으로 민다. */
   .tabs { gap: 0 16px; }
   .faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .faces svg { max-width: 60px; }
