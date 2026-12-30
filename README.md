@@ -76,7 +76,7 @@ GenRank.com 개발·영상 공모전 2027 개발 부문 출품작입니다.
 | `/api/v2/categories` | 주제 찾기 |
 | `/api/v2/categories/{key}/questions` | 사기 전에 묻는 질문 찾기 |
 | `/api/v2/questions/results` | 질문별 AI 답변에 나온 이름 |
-| `/api/v2/questions/{slug}/results` | 지난주 답변 (새로 나온 답, 사라진 답, 다시 나온 비율, 검증) |
+| `/api/v2/questions/{slug}/results` | 지난주 답변 (새로 나온 답, 사라진 답, 다시 나온 비율, 검증). 매주 갱신에서는 이미 있는 화면 자료를 다시 써서, 없는 물건만 받습니다 |
 | `/api/v2/entities/{id}` | 영어 이름의 한글 표기 (이미 다른 표기가 있는 이름은 다시 받지 않고, 한 번에 300개까지) |
 
 1. `scripts/fetch.py`가 필요한 질문의 답변만 받아 `data/raw/`에 저장합니다. 원본은 저장소에 올리지 않습니다.

@@ -38,10 +38,10 @@ def main(argv):
     for row in rows:
         slug = row["slug"]
         file = raw / before / "answers" / f"{slug}.json"
-        if not file.exists():
+        old = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {"from": ""}
+        if "from" in old:  # 없거나, weekly.py가 화면 자료에서 되살린 것이라 이름 id가 없다
             none.append(row["item"])
             continue
-        old = json.loads(file.read_text(encoding="utf-8"))
         used += 1
         old = names_by_ai(old, same)
         new = names_by_ai(json.loads((raw / now / "answers" / f"{slug}.json").read_text(encoding="utf-8")), same)

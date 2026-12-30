@@ -10,6 +10,32 @@ import build_data
 import fetch
 
 
+def reuse_last_week(week, shown):
+    """지난주 답을 다시 받지 않으려고, 지금 화면 자료를 API 답변과 같은 모양으로 data/raw/에 되살린다.
+
+    화면 자료가 바로 지난주 것인 물건만 되살린다. 나머지는 fetch_previous가 받는다.
+    """
+    before = fetch.week_before(week)
+    models = {short: model for model, (short, _) in build_data.AIS.items()}
+    order = [models.get(a["id"]) for a in shown.get("ais", [])]
+    if not order or None in order:
+        return 0
+    made = 0
+    for item in shown["items"]:
+        file = fetch.RAW / before / "answers" / f"{item['slug']}.json"
+        if item["week"] != before or file.exists():
+            continue
+        # 표기마다 이름을 하나씩 적고 번호를 같게 해서, 어느 표기로 나와도 같은 답으로 이어지게 한다.
+        fetch.save_raw(file, {"week_start": before, "from": "items.json", "responses": [
+            {"model_id": order[n], "status": "ok", "entities": [
+                {"id": f"{item['slug']}#{k}", "name": name}
+                for k, a in enumerate(item["answers"]) if n in a["by"] for name in [a["name"], *a.get("also", [])]
+            ]} for n in item["asked"]
+        ]})
+        made += 1
+    return made
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     try:
@@ -23,6 +49,7 @@ def main():
             return 0
         fetch.cached_get(week, "models", "/models", key)
         fetch.fetch_answers(week, key)
+        print(f"지난주 답 {reuse_last_week(week, now)}개는 화면 자료를 다시 씁니다.")
         fetch.fetch_previous(week, key)
         try:
             fetch.fetch_aliases(week, key)
