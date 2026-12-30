@@ -16,7 +16,7 @@ a { color: inherit; text-underline-offset: 3px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 
-.preview, header, .notice, .paste, .ask, .result, .none, footer { padding-inline: max(20px, env(safe-area-inset-left), env(safe-area-inset-right), calc((100vw - 680px) / 2)); }
+.preview, header, .notice, .paste, .ask, .result, .facts, .none, footer { padding-inline: max(20px, env(safe-area-inset-left), env(safe-area-inset-right), calc((100vw - 680px) / 2)); }
 .preview { background: var(--ink); color: #fff; font-size: 14px; padding-block: 8px; }
 
 header { background: var(--sun); padding-block: 14px 24px; }
@@ -42,13 +42,16 @@ input { min-height: 48px; margin-bottom: 6px; appearance: none; background: #fff
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button { min-height: 44px; padding: 6px 14px; border: 2px solid var(--rest); border-radius: 22px; background: #fff; text-align: left; }
 .chips [aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.maybe { margin: 10px 0 18px; align-items: center; }
+.maybe p { width: 100%; }
+.maybe button { border-color: var(--ink); }
 .chips .rest { border-style: dashed; border-color: var(--ink); }
 .chips + h2 { margin-top: 28px; }
 
 .faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .faces button { display: flex; flex-direction: column; align-items: center; border: 2px solid transparent; border-radius: 14px; background: none; padding: 6px 2px 8px; font-size: 14px; line-height: 1.25; }
 .faces [aria-pressed='true'] { border-color: var(--ink); background: #fff3c4; font-weight: 700; }
-svg { width: 100%; max-width: 84px; display: block; }
+svg { width: 100%; max-width: 84px; display: block; overflow: visible; }
 svg .arm { transform-origin: 62px 62px; transform: rotate(150deg); transition: transform 0.25s; }
 svg.on .arm { transform: none; }
 
@@ -61,13 +64,37 @@ main.first { display: flex; flex-direction: column; }
 .next svg { flex: none; width: 88px; max-width: 88px; }
 .next h2, .enough { font-size: clamp(28px, 7.6vw, 40px); line-height: 1.15; }
 .enough { margin-bottom: 10px; }
-.found { margin-top: 12px; }
+.found { margin-top: 12px; container-type: inline-size; }
 .found li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; border-bottom: 1px solid #e3cf7d; font-size: 17px; }
 .found a { padding-block: 11px; }
+.found b { display: inline-block; background: var(--ink); color: #fff; font-size: 12px; font-weight: 400; line-height: 1.5; padding: 1px 7px; border-radius: 6px; vertical-align: middle; }
+.found a:has(+ b) { padding-bottom: 4px; }
+.found .name:has(b) { padding-bottom: 8px; }
 .found small { font-size: 14px; }
 .dots { display: flex; gap: 3px; }
 .dots i { width: 10px; height: 10px; border-radius: 50%; background: #e3cf7d; }
 .dots .hit { background: var(--blue); }
+.found small { padding-block: 9px; line-height: 1.4; }
+.found small span { display: block; }
+.from { font-size: 14px; }
+.from a { display: inline-block; padding-block: 10px; }
+.gone { margin-top: 14px; border-top: 1px solid #e3cf7d; padding-top: 12px; }
+.gone b, .gone > span { display: block; }
+.gone > span { padding-block: 3px; }
+.back { padding: 14px 0; margin-inline: max(20px, env(safe-area-inset-left), env(safe-area-inset-right), calc((100vw - 680px) / 2)); border-bottom: 2px solid var(--ink); }
+.back button { display: block; min-height: 44px; border: 0; background: none; padding: 0; color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.facts { padding-block: 32px; }
+.facts h2 { font-size: clamp(24px, 6.6vw, 36px); line-height: 1.25; margin-bottom: 10px; }
+.facts dl { margin: 18px 0; }
+.facts dl div { display: grid; grid-template-columns: 68px 1fr; align-items: center; min-height: 40px; }
+.facts dd { display: flex; align-items: center; gap: 8px; margin: 0; padding-right: 48px; }
+.facts dd i { flex: none; height: 22px; background: var(--blue); border-radius: 0 4px 4px 0; }
+.facts dd span { flex: none; font: 400 18px/1 'Jua', 'Malgun Gothic', sans-serif; }
+.mine { margin-top: 30px; }
+.mine h2 { font-size: 22px; }
+.mine .found { margin-top: 4px; }
+.mine .name { padding-block: 9px; }
+.mine > p { margin-top: 10px; }
 .more { margin-top: 14px; }
 .more a, footer a { display: inline-block; padding-block: 11px; }
 summary { cursor: pointer; min-height: 44px; padding-block: 10px; }
@@ -78,7 +105,19 @@ details p { margin-bottom: 10px; }
 .status:not(:empty) { margin-top: 10px; }
 .edit { margin-top: 14px; border-top: 1px solid #e3cf7d; }
 
+.rare .found { margin-top: 0; }
+.rare small { max-width: 84px; text-align: right; line-height: 1.25; }
+.rare button { min-height: 44px; min-width: 60px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-size: 15px; }
+.rare [aria-pressed='true'] { background: var(--ink); color: #fff; }
+.rare .rest { width: 100%; margin: 12px 0; border-style: dashed; }
+
 .none { padding-block: 40px; }
+/* 화면이 켜지기 전에 보이는 내용. 휴대폰이 느리면 몇 초 동안 이것을 본다. */
+.early { padding: 24px max(20px, calc((100vw - 680px) / 2)); }
+.early h2 { font-size: 22px; margin: 26px 0 8px; }
+.early li { padding-block: 7px; }
+.early .names li { border-bottom: 1px solid var(--rest); }
+.early .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 footer { background: var(--ink); color: #fff; font-size: 14px; padding-block: 24px calc(28px + env(safe-area-inset-bottom)); }
 footer p + p { margin-top: 6px; }
 @media (max-width: 480px) {
@@ -86,7 +125,7 @@ footer p + p { margin-top: 6px; }
   h1 { margin-block: 4px 6px; }
   .paste { padding-top: 18px; }
   /* 갈래는 한 줄로 두고 옆으로 민다. */
-  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+  .tabs { gap: 0 16px; }
   .faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .faces svg { max-width: 60px; }
   .next { gap: 8px; }
@@ -96,5 +135,28 @@ footer p + p { margin-top: 6px; }
   .dots { gap: 2px; }
   .dots i { width: 8px; height: 8px; }
   .go > * { flex: 1 1 auto; }
+}
+/* 주소창까지 있는 작은 휴대폰에서도 붙여 넣기 버튼이 잘리지 않게 한다. */
+@media (max-width: 340px) {
+  .paste { padding-top: 14px; }
+  .paste label { font-size: 19px; }
+}
+/* 글씨를 크게 키우면 이름 칸이 좁아지므로 이름만 윗줄에 둔다. */
+@container (max-width: 270px) {
+  .found li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; }
+  .found li > :first-child { grid-column: 1 / -1; }
+  .found li > .name { padding-bottom: 0; }
+  .rare small { max-width: none; text-align: left; }
+}
+/* 접은 플립의 바깥 화면이나 옆으로 눕힌 휴대폰에서도 붙여 넣기 버튼이 바로 보이게 한다. */
+@media (max-height: 460px) and (min-aspect-ratio: 1/1) {
+  header { padding-block: 0 10px; }
+  header a { font-size: 16px; }
+  h1 { font-size: 22px; margin-block: 0; }
+  header p { display: none; }
+  .paste { padding-top: 10px; }
+  .paste label { font-size: 18px; margin-bottom: 6px; }
+  textarea { height: 50px; }
+  .paste .go { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

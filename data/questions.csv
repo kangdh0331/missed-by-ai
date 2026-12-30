@@ -46,7 +46,7 @@ carry-suitcases-frequent-flyers-ko,출장이 잦은 사람에게 좋은 기내�
 running-shoes-beginners-ko,러닝 입문자에게 좋은 러닝화는?,products-sports-running,여행·운동·뷰티,입문용 러닝화,확정,본인
 sports-camping-best-general-4,발 편한 등산화 추천해 줘,products-sports-camping,여행·운동·뷰티,등산화,확정,본인
 sports-camping-best-general,캠핑 텐트 브랜드 추천해 줘,products-sports-camping,여행·운동·뷰티,캠핑 텐트,확정,본인
-sunscreens-ko,가장 좋은 선크림은?,products-beauty-suncare,여행·운동·뷰티,선크림,확정,본인
+sunscreens-ko,가장 좋은 선크림은?,products-beauty-suncare,화장품,선크림,확정,본인
 home-appliances-major-transactional-air-conditioner,원룸에 달기 좋은 가성비 벽걸이 에어컨 추천해 줘,products-home-appliances-major,가전,벽걸이 에어컨,확정,본인
 home-appliances-major-best-refrigerator,1인 가구용 소형 냉장고 추천해 줘,products-home-appliances-major,가전,소형 냉장고,확정,본인
 home-appliances-major-best-washing-machine,세탁기 건조기 일체형 괜찮은 제품 추천해 줘,products-home-appliances-major,가전,일체형 세탁건조기,제외,
@@ -125,7 +125,258 @@ beauty-devices-best-hair-iron,손상 적은 고데기 브랜드 추천해 줘,pr
 beauty-devices-best-led-mask,효과 좋은 LED 마스크 추천해 줘,products-beauty-devices,여행·운동·뷰티,LED 마스크,확정,본인
 round-head-rotating-electric-toothbrushes,머리가 동그란 회전식 전동칫솔 중에 뭐가 제일 괜찮아?,products-beauty-toothbrushes,여행·운동·뷰티,전동칫솔,확정,본인
 fashion-watches-best-automatic-watches,입문용 오토매틱 시계 브랜드 추천해 줘,products-fashion-watches,여행·운동·뷰티,오토매틱 시계,확정,본인
-vehicles-accessories-best-general,블랙박스 브랜드 순위 알려줘,products-vehicles-accessories,차량용품,블랙박스,확정,본인
-vehicles-accessories-best-general-4,차량용 휴대폰 거치대 추천해 줘,products-vehicles-accessories,차량용품,차량용 거치대,확정,본인
-strong-suction-car-vacuums,흡입력 센 차량용 청소기 뭐가 좋아?,products-vehicles-accessories,차량용품,차량용 청소기,확정,본인
-car-floor-mat-brands,자동차 바닥 매트 어느 브랜드가 좋아?,products-vehicles-accessories,차량용품,자동차 바닥 매트,확정,본인
+vehicles-accessories-best-general,블랙박스 브랜드 순위 알려줘,products-vehicles-accessories,자동차·차량용품,블랙박스,확정,본인
+vehicles-accessories-best-general-4,차량용 휴대폰 거치대 추천해 줘,products-vehicles-accessories,자동차·차량용품,차량용 거치대,확정,본인
+strong-suction-car-vacuums,흡입력 센 차량용 청소기 뭐가 좋아?,products-vehicles-accessories,자동차·차량용품,차량용 청소기,확정,본인
+car-floor-mat-brands,자동차 바닥 매트 어느 브랜드가 좋아?,products-vehicles-accessories,자동차·차량용품,자동차 바닥 매트,확정,본인
+electronics-drones-best-general,입문용 드론 추천해 줘,products-electronics-drones,전자기기,드론,확정,본인
+action-cameras-vlogging-sports-ko,브이로그와 스포츠 촬영에 좋은 액션캠은?,products-electronics-drones,전자기기,액션캠,확정,본인
+360-degree-cameras,360도 카메라 뭐가 좋아?,products-electronics-drones,전자기기,360도 카메라,제외,
+smartphone-gimbals,폰 영상 안 흔들리게 잡아 주는 짐벌 추천해 줘,products-electronics-drones,전자기기,스마트폰 짐벌,제외,
+electronics-phone-accessories-best-general,떨어뜨려도 튼튼한 휴대폰 케이스 브랜드 추천해 줘,products-electronics-phone-accessories,전자기기,휴대폰 케이스,확정,본인
+electronics-phone-accessories-best-general-4,붙이기 쉬운 강화유리 액정 보호필름 추천해 줘,products-electronics-phone-accessories,전자기기,액정 보호필름,제외,
+electronics-tvs-best-general,디자인 작업용 모니터 추천해 줘,products-electronics-tvs,전자기기,디자인용 모니터,제외,
+electronics-tvs-best-general-2,75인치 이상 대형 TV 추천해 줘,products-electronics-tvs,전자기기,대형 TV,제외,
+electronics-power-best-general-2,무선 충전 거치대 추천해 줘,products-electronics-power,전자기기,무선 충전기,제외,
+electronics-smarthome-best-general-4,스마트 플러그 추천해 줘,products-electronics-smarthome,전자기기,스마트 플러그,제외,
+electronics-printers-best-general,문서 스캐너 추천해 줘,products-electronics-printers,전자기기,문서 스캐너,확정,본인
+electronics-networking-best-general,와이파이 증폭기 추천해 줘,products-electronics-networking,전자기기,와이파이 증폭기,확정,본인
+mesh-wi-fi-systems-large-homes-ko,넓은 집에 좋은 메시 와이파이 시스템은?,products-electronics-networking,전자기기,메시 와이파이,확정,본인
+ssds-offer-value-money-ko,가성비 좋은 SSD는?,products-electronics-storage,전자기기,SSD,확정,본인
+memory-cards-cameras-drones-ko,카메라와 드론에 쓰기 좋은 메모리카드는?,products-electronics-storage,전자기기,메모리카드,확정,본인
+durable-usb-flash-drives,USB 메모리 어디 게 제일 튼튼해?,products-electronics-storage,전자기기,USB 메모리,제외,
+electronics-gaming-best-general-2,가족이 같이 하기 좋은 게임기 추천해 줘,products-electronics-gaming,전자기기,게임기,확정,본인
+smart-lighting-products-smart-home-ko,스마트홈에 가장 좋은 스마트 조명은?,products-home-lighting,전자기기,스마트 조명,제외,
+music-best-general-3,집에서 치기 좋은 디지털 피아노 추천해 줘,products-music,전자기기,디지털 피아노,확정,본인
+music-best-general-5,아파트에서 치기 좋은 전자드럼 추천해 줘,products-music,전자기기,전자드럼,확정,본인
+home-grills-best-electric-grill,4인 가족이 쓰기 좋은 와이드 전기그릴 추천해 줘,products-home-grills,가전,전기그릴,확정,본인
+beauty-grooming-best-electric-shaver,절삭력 좋은 전기면도기 추천해 줘,products-beauty-grooming,가전,전기면도기,확정,본인
+beauty-grooming-best-trimmer,셀프 이발할 때 쓰기 좋은 바리깡 추천해 줘,products-beauty-grooming,가전,바리깡,확정,본인
+beauty-grooming-best-trimmer-2,코털 정리기 뭐가 좋아?,products-beauty-grooming,가전,코털 정리기,확정,본인
+beauty-grooming-best-hair-removal,집에서 쓰는 IPL 제모기 추천해 줘,products-beauty-grooming,가전,IPL 제모기,확정,본인
+beauty-oral-best-water-flosser,휴대용 구강세정기 추천해 줘,products-beauty-oral,가전,구강세정기,확정,본인
+beauty-devices-best-general,머리 말리면서 스타일링 되는 멀티 스타일러 추천해 줘,products-beauty-devices,가전,멀티 스타일러,확정,본인
+beauty-devices-best-galvanic,갈바닉 이온기 괜찮은 거 추천해 줘,products-beauty-devices,가전,갈바닉 이온기,제외,
+home-furniture-best-dining-table,4인용 식탁 예쁜 브랜드 추천해 줘,products-home-furniture,가구,식탁,확정,본인
+sturdy-chest-of-drawers,튼튼한 서랍장 브랜드 추천해 줘,products-home-furniture,가구,서랍장,확정,본인
+vanity-tables-small-rooms,작은 방에 놓기 좋은 화장대 추천해 줘,products-home-furniture,가구,화장대,제외,
+built-in-wardrobe-brands,붙박이장 브랜드 어디가 제일 괜찮아?,products-home-furniture,가구,붙박이장,확정,본인
+baby-nursery-best-kids-desk-chair,바른 자세 잡아주는 유아 책상 의자 추천해 줘,products-baby-nursery,가구,유아 책상 의자,제외,
+baby-nursery-best-baby-crib-3,아기침대 졸업하고 쓸 어린이 침대 추천해 줘,products-baby-nursery,가구,어린이 침대,제외,
+home-storage-best-shelving-hanger-2,원룸에 쓰기 좋은 튼튼한 행거 추천해 줘,products-home-storage,가구,행거,제외,
+home-lighting-best-desk-lamp,눈 안 아픈 공부용 스탠드 추천해 줘,products-home-lighting,가구,공부용 스탠드,제외,
+home-lighting-best-floor-lamp,거실 장스탠드 예쁜 브랜드 추천해 줘,products-home-lighting,가구,거실 장스탠드,확정,본인
+home-lighting-best-ceiling-light,LED 거실등 추천해 줘,products-home-lighting,가구,LED 거실등,제외,
+home-tools-best-cordless-drill,아파트 가정용으로 쓰기 좋은 충전식 전동 드릴 추천해 줘,products-home-tools,생활·주방,전동 드릴,제외,
+home-tools-best-cordless-drill-2,가구 조립용 전동드라이버 추천해 줘,products-home-tools,생활·주방,전동드라이버,제외,
+home-tools-best-laser-measure,셀프 인테리어용 레이저 거리측정기 추천해 줘,products-home-tools,생활·주방,레이저 거리측정기,확정,본인
+home-tools-best-multi-tool,집에 하나 두기 좋은 멀티툴 추천해 줘,products-home-tools,생활·주방,멀티툴,확정,본인
+home-tableware-best-tumbler,보온 잘 되는 텀블러 브랜드 추천해 줘,products-home-tableware,생활·주방,텀블러,확정,본인
+home-cookware-transactional-stainless-cookware,가성비 좋은 스텐 냄비 세트 추천해 줘,products-home-cookware,생활·주방,스텐 냄비,제외,
+home-cookware-best-frying-pan,스텐 프라이팬 좋은 브랜드 추천해 줘,products-home-cookware,생활·주방,스텐 프라이팬,확정,본인
+home-cookware-best-silicone-tools,실리콘 조리도구 세트 추천해 줘,products-home-cookware,생활·주방,실리콘 조리도구,제외,
+home-bath-fixtures-best-general-2,수압 세지는 샤워기 헤드 추천해 줘,products-home-bath-fixtures,생활·주방,샤워기 헤드,제외,
+home-bath-fixtures-best-general,욕실 수전 좋은 브랜드 추천해 줘,products-home-bath-fixtures,생활·주방,욕실 수전,확정,본인
+kitchen-sink-faucets,주방 싱크대 수전 어느 브랜드가 좋아?,products-home-bath-fixtures,생활·주방,주방 수전,확정,본인
+home-storage-best-living-box,튼튼한 리빙박스 브랜드 추천해 줘,products-home-storage,생활·주방,리빙박스,확정,본인
+home-bedding-transactional-towel,집들이 선물용 수건 세트 추천해 줘,products-home-bedding,생활·주방,수건 세트,제외,
+waterproof-mattress-covers,방수 되는 매트리스 커버 뭐가 좋아?,products-home-bedding,생활·주방,매트리스 커버,제외,
+beauty-grooming-best-manual-razor,날면도기 좋은 브랜드 추천해 줘,products-beauty-grooming,생활·주방,날면도기,제외,
+waterproof-backpacks-rain,비 맞아도 안 젖는 방수 백팩 뭐 있어?,products-fashion-backpacks,여행·운동·뷰티,방수 백팩,제외,
+mens-backpacks-with-suits,정장에 메도 어색하지 않은 남자 백팩 추천해 줘,products-fashion-backpacks,여행·운동·뷰티,남자 백팩,제외,
+home-grills-best-griddle,캠핑용 그리들 추천해 줘,products-home-grills,여행·운동·뷰티,캠핑 그리들,확정,본인
+home-grills-best-charcoal-grill-2,캠핑용 화로대 추천해 줘,products-home-grills,여행·운동·뷰티,캠핑 화로대,제외,
+home-grills-best-general,바베큐 그릴 어디 브랜드가 좋아?,products-home-grills,여행·운동·뷰티,바베큐 그릴,확정,본인
+beauty-suncare-best-sun-stick,야외활동할 때 덧바르기 좋은 선스틱 추천해 줘,products-beauty-suncare,화장품,선스틱,확정,본인
+sports-running-best-general-4,러닝할 때 쓰기 좋은 러닝 벨트 추천해 줘,products-sports-running,여행·운동·뷰티,러닝 벨트,확정,본인
+sports-fitness-best-general-3,홈트용 덤벨 추천해 줘,products-sports-fitness,여행·운동·뷰티,덤벨,제외,
+sports-fitness-best-general-4,미끄럽지 않은 요가매트 추천해 줘,products-sports-fitness,여행·운동·뷰티,요가매트,제외,
+sports-cycling-best-general-3,자전거 헬멧 추천해 줘,products-sports-cycling,여행·운동·뷰티,자전거 헬멧,확정,본인
+sports-golf-choose-general,골프공 뭐 쓰는 게 좋아?,products-sports-golf,여행·운동·뷰티,골프공,확정,본인
+sports-racquet-best-general,테니스 라켓 추천해 줘,products-sports-racquet,여행·운동·뷰티,테니스 라켓,확정,본인
+sports-racquet-best-general-2,가성비 좋은 배드민턴 라켓 추천해 줘,products-sports-racquet,여행·운동·뷰티,배드민턴 라켓,제외,
+sports-racquet-best-general-5,탁구 라켓 추천해 줘,products-sports-racquet,여행·운동·뷰티,탁구 라켓,제외,
+sports-winter-best-general-3,스키나 보드 고글 추천해 줘,products-sports-winter,여행·운동·뷰티,스키 고글,확정,본인
+comfortable-snowboard-boots,스노보드 부츠 발 편한 거 뭐가 좋아?,products-sports-winter,여행·운동·뷰티,스노보드 부츠,제외,
+sports-winter-best-general,스노보드 데크 브랜드 추천해 줘,products-sports-winter,여행·운동·뷰티,스노보드 데크,확정,본인
+sports-water-best-general,수영할 때 쓰기 좋은 수경 추천해 줘,products-sports-water,여행·운동·뷰티,수경,확정,본인
+sports-fishing-best-general,스피닝 릴 추천해 줘,products-sports-fishing,여행·운동·뷰티,스피닝 릴,확정,본인
+music-best-general-4,입문용 통기타 추천해 줘,products-music,여행·운동·뷰티,통기타,확정,본인
+baby-feeding-best-bottle-sterilizer,신생아 키울 때 쓰기 좋은 젖병 소독기 추천해 줘,products-baby-feeding,육아·반려동물,젖병 소독기,제외,
+baby-feeding-best-formula-prep,분유포트나 분유제조기 추천해 줘,products-baby-feeding,육아·반려동물,분유포트,확정,본인
+baby-feeding-best-baby-bottle,배앓이 방지 젖병 추천해 줘,products-baby-feeding,육아·반려동물,젖병,확정,본인
+baby-feeding-best-baby-food-maker,이유식 마스터기 좋은 브랜드 추천해 줘,products-baby-feeding,육아·반려동물,이유식 마스터기,확정,본인
+baby-strollers-best-twin-strollers,쌍둥이 유모차 추천해 줘,products-baby-strollers,육아·반려동물,쌍둥이 유모차,확정,본인
+baby-educational-toys-best-block-construction-2,자석 블록 어떤 브랜드가 좋아?,products-baby-educational-toys,육아·반려동물,자석 블록,확정,본인
+baby-educational-toys-best-coding-toys-2,유아용 코딩 완구 뭐가 좋아?,products-baby-educational-toys,육아·반려동물,코딩 완구,확정,본인
+baby-toys-best-sensory-toys-2,아기 사운드북 인기 있는 거 추천해 줘,products-baby-toys,육아·반려동물,아기 사운드북,제외,
+school-entrance-gift-backpacks-kids,초등학교 입학 선물로 줄 책가방 브랜드 뭐가 좋아?,products-fashion-backpacks,육아·반려동물,초등 책가방,확정,본인
+kids-electric-toothbrushes,양치 싫어하는 아이한테 사 줄 어린이 전동칫솔 추천해 줘,products-beauty-toothbrushes,육아·반려동물,어린이 전동칫솔,확정,본인
+pets-beds-best-pet-house-2,튼튼하고 안 흔들리는 캣타워 추천해 줘,products-pets-beds,육아·반려동물,캣타워,제외,
+cat-litters-odor-control-ko,냄새 잡는 데 가장 좋은 고양이 모래는?,products-pets-beds,육아·반려동물,고양이 모래,제외,
+pets-beds-best-dog-carrier,강아지 이동장 가방 괜찮은 브랜드 추천해 줘,products-pets-beds,육아·반려동물,강아지 이동장,제외,
+pets-walking-best-general,목 안 조이는 강아지 하네스 추천해 줘,products-pets-walking,육아·반려동물,강아지 하네스,제외,
+pets-walking-best-general-2,튼튼한 강아지 자동줄 추천해 줘,products-pets-walking,육아·반려동물,강아지 자동줄,제외,
+pets-walking-best-general-5,노견이랑 산책하기 좋은 개모차 추천해 줘,products-pets-walking,육아·반려동물,개모차,제외,
+pets-grooming-best-dryer,강아지 목욕 후 쓰기 좋은 드라이룸 추천해 줘,products-pets-grooming,육아·반려동물,펫 드라이룸,확정,본인
+pets-grooming-transactional-clipper,가성비 좋은 애견 이발기 추천해 줘,products-pets-grooming,육아·반려동물,애견 이발기,제외,
+vehicles-tires-best-general-2,조용하고 승차감 좋은 타이어 추천해 줘,products-vehicles-tires,자동차·차량용품,타이어,확정,본인
+tires-winter-driving-ko,겨울철 주행에 좋은 타이어는?,products-vehicles-tires,자동차·차량용품,겨울용 타이어,제외,
+fast-charging-car-chargers,고속 충전 되는 차량용 충전기 추천해 줘,products-vehicles-accessories,자동차·차량용품,차량용 충전기,제외,
+car-seat-cushions-long-drives,장거리 운전할 때 편한 차량용 방석 추천해 줘,products-vehicles-accessories,자동차·차량용품,차량용 방석,제외,
+car-camping-air-mattresses,차박할 때 깔기 좋은 에어매트 추천해 줘,products-vehicles-accessories,자동차·차량용품,차박 에어매트,제외,
+vehicles-accessories-best-general-5,차량용 방향제 추천해 줘,products-vehicles-accessories,자동차·차량용품,차량용 방향제,확정,본인
+vehicles-accessories-best-general-2,자동차 선팅 필름 브랜드 추천해 줘,products-vehicles-accessories,자동차·차량용품,썬팅 필름,확정,본인
+vehicles-cars-choose-general,세단 사려는데 어떤 차가 좋아?,products-vehicles-cars,자동차·차량용품,세단,확정,본인
+vehicles-cars-best-general-2,연비 좋은 하이브리드 세단 추천해 줘,products-vehicles-cars,자동차·차량용품,하이브리드 세단,확정,본인
+vehicles-cars-best-general-3,준대형 세단 추천해 줘,products-vehicles-cars,자동차·차량용품,준대형 세단,제외,
+vehicles-cars-best-general-4,고급 세단 추천해 줘,products-vehicles-cars,자동차·차량용품,고급 세단,확정,본인
+vehicles-cars-best-general,경차 추천해 줘,products-vehicles-cars,자동차·차량용품,경차,확정,본인
+vehicles-suvs-best-general-2,소형 SUV 추천해 줘,products-vehicles-suvs,자동차·차량용품,소형 SUV,확정,본인
+vehicles-suvs-best-general-3,하이브리드 SUV 추천해 줘,products-vehicles-suvs,자동차·차량용품,하이브리드 SUV,확정,본인
+vehicles-suvs-best-general-5,수입 SUV 추천해 줘,products-vehicles-suvs,자동차·차량용품,수입 SUV,확정,본인
+vehicles-suvs-best-general-4,7인승 대형 SUV 추천해 줘,products-vehicles-suvs,자동차·차량용품,7인승 SUV,확정,본인
+vehicles-ev-best-general,요즘 살 만한 전기차 추천해 줘,products-vehicles-ev,자동차·차량용품,전기차,확정,본인
+vehicles-ev-best-general-2,전기 SUV 추천해 줘,products-vehicles-ev,자동차·차량용품,전기 SUV,확정,본인
+vehicles-ev-best-general-3,수입 전기차 추천해 줘,products-vehicles-ev,자동차·차량용품,수입 전기차,확정,본인
+family-minivan-models,가족이 타기 제일 좋은 미니밴 뭐야?,products-vehicles-minivans,자동차·차량용품,미니밴,확정,본인
+vehicles-motorcycles-best-general,출퇴근용 125cc 스쿠터 추천해 줘,products-vehicles-motorcycles,자동차·차량용품,스쿠터,제외,
+vehicles-motorcycles-best-general-2,클래식 바이크 추천해 줘,products-vehicles-motorcycles,자동차·차량용품,클래식 바이크,확정,본인
+vehicles-motorcycles-best-general-3,장거리 투어용 대형 바이크 추천해 줘,products-vehicles-motorcycles,자동차·차량용품,투어용 바이크,확정,본인
+proposal-ko-dec55475,전기 스쿠터 브랜드 추천해 줘,products-vehicles-motorcycles,자동차·차량용품,전기 스쿠터,확정,본인
+fashion-shoes-best-wide-feet,발볼 넓은 사람한테 편한 운동화 추천해 줘,products-fashion-shoes,패션,발볼 넓은 운동화,확정,본인
+sneakers-everyday-wear-ko,데일리로 신기 좋은 스니커즈는?,products-fashion-shoes,패션,스니커즈,확정,본인
+fashion-shoes-best-running-shoes,만 보 걷기 할 때 신기 좋은 워킹화 추천해 줘,products-fashion-shoes,패션,워킹화,제외,
+elementary-school-kids-sneakers,초등학생 운동화 어느 브랜드가 좋아?,products-fashion-shoes,패션,초등학생 운동화,제외,
+chelsea-boots-brands,첼시부츠 예쁘게 나오는 브랜드 어디야?,products-fashion-boots,패션,첼시부츠,확정,본인
+durable-mens-combat-boots,튼튼해서 몇 년은 신을 남자 워커 추천해 줘,products-fashion-boots,패션,남자 워커,확정,본인
+non-slip-snow-boots,눈길에서 잘 안 미끄러지는 스노부츠 추천해 줘,products-fashion-boots,패션,스노부츠,제외,
+rainy-season-rain-boots,장마철에 신을 레인부츠 어느 브랜드가 좋아?,products-fashion-boots,패션,레인부츠,확정,본인
+beach-flip-flop-brands,해변 갈 때 신을 쪼리는 어떤 브랜드가 유명해?,products-fashion-sandals,패션,쪼리,확정,본인
+sports-sandals-water-play,계곡이나 바다에서 신을 스포츠 샌들 뭐가 괜찮아?,products-fashion-sandals,패션,스포츠 샌들,제외,
+goodyear-welted-dress-shoes-ko,밑창 갈아 가면서 오래 신는 굿이어웰트 구두 브랜드 뭐 있어?,products-fashion-dress-shoes,패션,굿이어웰트 구두,확정,본인
+mens-loafers-with-jeans,청바지에도 어울리는 남자 로퍼 브랜드 추천해 줘,products-fashion-dress-shoes,패션,남자 로퍼,확정,본인
+womens-loafers-no-heel-rubbing,뒤꿈치 안 까지는 여자 로퍼 어느 브랜드가 좋아?,products-fashion-dress-shoes,패션,여자 로퍼,제외,
+fashion-outerwear-best-padding,경량패딩 좋은 브랜드 추천해 줘,products-fashion-outerwear,패션,경량패딩,확정,본인
+fashion-outerwear-best-general-2,한겨울에 입기 좋은 헤비 패딩 브랜드 추천해 줘,products-fashion-outerwear,패션,헤비 패딩,확정,본인
+fashion-outerwear-best-windbreaker,봄가을에 데일리로 입기 좋은 바람막이 추천해 줘,products-fashion-outerwear,패션,바람막이,확정,본인
+fashion-outerwear-best-fleece,따뜻하고 가벼운 플리스 재킷 추천해 줘,products-fashion-outerwear,패션,플리스 재킷,확정,본인
+fashion-outerwear-best-leather-jacket,가죽 재킷 잘 만드는 브랜드 추천해 줘,products-fashion-outerwear,패션,가죽 재킷,확정,본인
+fashion-outerwear-best-general,등산할 때 입기 좋은 아웃도어 재킷 브랜드 추천해 줘,products-fashion-outerwear,패션,등산 재킷,확정,본인
+fashion-watches-best-dress-watches,정장에 깔끔하게 어울리는 드레스 워치 브랜드 추천해 줘,products-fashion-watches,패션,드레스 워치,확정,본인
+fashion-watches-best-diver-watches,다이버 워치 유명한 브랜드 추천해 줘,products-fashion-watches,패션,다이버 워치,확정,본인
+fashion-watches-best-womens-watches,여자 시계 브랜드 추천해 줘,products-fashion-watches,패션,여자 시계,확정,본인
+fashion-eyewear-best-general,요즘 인기 있는 선글라스 브랜드 추천해 줘,products-fashion-eyewear,패션,선글라스,확정,본인
+fashion-eyewear-best-sports-eyewear,자전거 탈 때나 러닝할 때 쓰기 좋은 스포츠 선글라스 브랜드 추천해 줘,products-fashion-eyewear,패션,스포츠 선글라스,확정,본인
+fashion-eyewear-best-daily-glasses,가벼운 티타늄 안경테 브랜드 추천해 줘,products-fashion-eyewear,패션,티타늄 안경테,확정,본인
+fashion-eyewear-transactional-prescription-glasses,안경 렌즈 가성비 좋은 브랜드 뭐야?,products-fashion-eyewear,패션,안경 렌즈,확정,본인
+fashion-bags-best-general,첫 명품백으로 많이 사는 브랜드 추천해 줘,products-fashion-bags,패션,첫 명품백,확정,본인
+fashion-bags-best-work-bags,여자 직장인 출근 가방 추천해 줘,products-fashion-bags,패션,여자 출근 가방,제외,
+fashion-bags-best-canvas-bags,캔버스 토트백 유명한 브랜드 추천해 줘,products-fashion-bags,패션,캔버스 토트백,확정,본인
+fashion-bags-best-backpack,대학생 백팩 브랜드 추천해 줘,products-fashion-bags,패션,대학생 백팩,확정,본인
+mens-bifold-wallets-gifts,남자 반지갑 선물하기 좋은 브랜드 추천해 줘,products-fashion-wallets,패션,남자 반지갑,확정,본인
+slim-mens-card-holders,주머니에 넣어도 안 불룩한 남자 카드지갑 추천해 줘,products-fashion-wallets,패션,남자 카드지갑,제외,
+money-clips-few-bills,지폐 몇 장만 넣고 다닐 머니클립 추천해 줘,products-fashion-wallets,패션,머니클립,제외,
+fashion-activewear-best-yoga-pilates,요가복이나 필라테스복 브랜드 추천해 줘,products-fashion-activewear,패션,요가복,확정,본인
+fashion-activewear-best-leggings,Y존 안 보이는 레깅스 추천해 줘,products-fashion-activewear,패션,레깅스,제외,
+fashion-activewear-best-gym-wear-2,남자 헬스 운동복 브랜드 추천해 줘,products-fashion-activewear,패션,남자 운동복,확정,본인
+fashion-activewear-best-general,실내 수영장에서 입기 좋은 수영복 브랜드 추천해 줘,products-fashion-activewear,패션,수영복,확정,본인
+rash-guards-flattering-fit,래시가드 핏 예쁜 브랜드 뭐 있어?,products-fashion-activewear,패션,래시가드,확정,본인
+supportive-sports-bras-running,뛸 때 잘 잡아 주는 스포츠 브라 추천해 줘,products-fashion-activewear,패션,스포츠 브라,제외,
+fashion-activewear-best-golf-wear,요즘 인기 있는 골프웨어 브랜드 추천해 줘,products-fashion-golfwear,패션,골프웨어,확정,본인
+jeans-brands-known-quality-denim-ko,데님 품질이 가장 좋은 청바지 브랜드는?,products-fashion-denim,패션,청바지,확정,본인
+fashion-denim-best-fit-style,다리 길어 보이는 와이드 핏 청바지 브랜드 추천해 줘,products-fashion-denim,패션,와이드 청바지,확정,본인
+fashion-suits-best-general,남자 정장 브랜드 추천해 줘,products-fashion-suits,패션,남자 정장,확정,본인
+fashion-suits-best-general-3,구김 덜 가는 와이셔츠 브랜드 추천해 줘,products-fashion-suits,패션,와이셔츠,확정,본인
+beauty-fragrance-best-niche-fragrance,남들과 다른 독특하고 고급스러운 니치 향수 추천해 줘,products-beauty-fragrance,화장품,니치 향수,확정,본인
+beauty-fragrance-best-general,남자 향수 인기 있는 거 추천해 줘,products-beauty-fragrance,화장품,남자 향수,확정,본인
+beauty-fragrance-best-scent-family,은은한 비누향 향수 추천해 줘,products-beauty-fragrance,화장품,비누향 향수,확정,본인
+beauty-fragrance-best-perfume-types,향이 오래가는 향수 추천해 줘,products-beauty-fragrance,화장품,오래가는 향수,확정,본인
+beauty-fragrance-best-solid-perfume,휴대하기 좋은 고체 향수 추천해 줘,products-beauty-fragrance,화장품,고체 향수,확정,본인
+beauty-haircare-best-general,향 좋은 샴푸 추천해 줘,products-beauty-haircare,화장품,샴푸,확정,본인
+beauty-haircare-best-hair-oil,머릿결 윤기 나게 해주는 헤어 오일 추천해 줘,products-beauty-haircare,화장품,헤어 오일,확정,본인
+beauty-haircare-best-treatment-pack,노워시 트리트먼트 좋은 거 추천해 줘,products-beauty-haircare,화장품,노워시 트리트먼트,확정,본인
+beauty-haircare-best-hair-dye,새치 가려지는 셀프 염색약 추천해 줘,products-beauty-haircare,화장품,셀프 염색약,제외,
+beauty-haircare-best-hair-styling,남자 헤어 왁스 추천해 줘,products-beauty-haircare,화장품,헤어 왁스,확정,본인
+beauty-base-makeup-best-general-2,커버력 좋은 쿠션 팩트 추천해 줘,products-beauty-base-makeup,화장품,쿠션 팩트,확정,본인
+beauty-base-makeup-best-general,지성 피부가 쓰기 제일 좋은 파운데이션 추천해 줘,products-beauty-base-makeup,화장품,파운데이션,확정,본인
+beauty-base-makeup-best-general-3,다크서클 잘 가려주는 컨실러 추천해 줘,products-beauty-base-makeup,화장품,컨실러,확정,본인
+beauty-base-makeup-best-general-5,모공 커버되는 프라이머 추천해 줘,products-beauty-base-makeup,화장품,프라이머,확정,본인
+beauty-base-makeup-best-general-6,화장 오래가게 해주는 메이크업 픽서 추천해 줘,products-beauty-base-makeup,화장품,메이크업 픽서,확정,본인
+beauty-cleansing-best-general-2,약산성 클렌징폼 추천해 줘,products-beauty-cleansing,화장품,클렌징폼,확정,본인
+beauty-cleansing-best-general,피지 제거 잘 되는 클렌징 오일 추천해 줘,products-beauty-cleansing,화장품,클렌징 오일,확정,본인
+beauty-cleansing-best-general-3,메이크업 잘 지워지는 클렌징 밤 추천해 줘,products-beauty-cleansing,화장품,클렌징 밤,제외,
+beauty-cleansing-best-general-4,민감한 피부에 순한 클렌징 워터 추천해 줘,products-beauty-cleansing,화장품,클렌징 워터,확정,본인
+beauty-moisturizer-best-general,건성 피부에 좋은 수분크림 추천해 줘,products-beauty-moisturizer,화장품,수분크림,확정,본인
+beauty-moisturizer-best-general-2,30대가 쓰기 좋은 주름 개선 아이크림 추천해 줘,products-beauty-moisturizer,화장품,아이크림,제외,
+beauty-serum-best-general-2,레티놀 입문용으로 좋은 세럼 추천해 줘,products-beauty-serum,화장품,레티놀 세럼,제외,
+beauty-serum-best-general,잡티에 효과 좋은 비타민C 세럼 추천해 줘,products-beauty-serum,화장품,비타민C 세럼,확정,본인
+beauty-serum-transactional-general,3만원 이하 가성비 수분 세럼 추천해 줘,products-beauty-serum,화장품,수분 세럼,확정,본인
+beauty-toner-best-general-3,건성 피부에 좋은 보습 토너 추천해 줘,products-beauty-toner,화장품,토너,제외,
+beauty-toner-best-general-4,피부 진정에 좋은 토너 패드 추천해 줘,products-beauty-toner,화장품,토너 패드,확정,본인
+beauty-mens-best-general-2,남자 올인원 화장품 추천해 줘,products-beauty-mens,화장품,남자 올인원,확정,본인
+mens-facial-cleansing-foams,남자 클렌징폼 뭐가 제일 좋아?,products-beauty-mens,화장품,남자 클렌징폼,확정,본인
+beauty-masks-best-general-2,피부 진정에 좋은 마스크팩 추천해 줘,products-beauty-masks,화장품,마스크팩,확정,본인
+beauty-masks-best-general-3,자기 전에 바르는 슬리핑 팩 추천해 줘,products-beauty-masks,화장품,슬리핑 팩,확정,본인
+beauty-lip-best-general,지속력 좋은 립틴트 추천해 줘,products-beauty-lip,화장품,립틴트,확정,본인
+beauty-lip-best-general-3,각질 안 뜨는 촉촉한 립밤 추천해 줘,products-beauty-lip,화장품,립밤,확정,본인
+beauty-lip-best-general-2,매트 립스틱 인기 있는 브랜드 추천해 줘,products-beauty-lip,화장품,매트 립스틱,확정,본인
+hand-creams-dry-cracked-hands-ko,손 자주 씻어서 거칠어진 손에 바를 핸드크림 뭐가 좋아?,products-beauty-body-lotion,화장품,핸드크림,확정,본인
+perfume-like-scented-body-lotions,향수 바른 것처럼 향 좋은 바디로션 뭐 있어?,products-beauty-body-lotion,화장품,바디로션,제외,
+thick-body-creams-chapped-winter-skin,한겨울에 살 트는 사람이 바를 진한 바디크림 추천해 줘,products-beauty-body-lotion,화장품,바디크림,확정,본인
+dog-food-brands-trusted-ko,가장 믿을 만한 강아지 사료 브랜드는?,products-pets-dog-food,육아·반려동물,강아지 사료,확정,본인
+pets-dog-food-best-wet-food,강아지 습식 사료 좋은 브랜드 추천해 줘,products-pets-dog-food,육아·반려동물,강아지 습식 사료,제외,
+pets-dog-food-best-healthy-treats-2,믿고 먹일 수 있는 강아지 간식 브랜드 추천해 줘,products-pets-dog-food,육아·반려동물,강아지 간식,제외,
+cat-food-brands-trusted-ko,가장 믿을 만한 고양이 사료 브랜드는?,products-pets-cat-food,육아·반려동물,고양이 사료,확정,본인
+pets-cat-food-best-wet-food,기호성 제일 좋은 고양이 습식 사료 추천해 줘,products-pets-cat-food,육아·반려동물,고양이 습식 사료,제외,
+pets-cat-food-best-cat-treats,고양이 간식 기호성 좋은 거 추천해 줘,products-pets-cat-food,육아·반려동물,고양이 간식,제외,
+diaper-brands-overall-ko,가장 좋은 기저귀 브랜드는?,products-baby-diapering,육아·반려동물,기저귀,확정,본인
+baby-diapering-best-overnight,흡수력 좋아서 밤새 샘 걱정 없는 밤기저귀 추천해 줘,products-baby-diapering,육아·반려동물,밤기저귀,확정,본인
+baby-diapering-best-thick-wipes,도톰해서 잘 닦이는 아기 물티슈 추천해 줘,products-baby-diapering,육아·반려동물,아기 물티슈,제외,
+baby-lotions-sensitive-skin-ko,민감성 피부 아기에게 좋은 로션은?,products-baby-care,육아·반려동물,아기 로션,제외,
+baby-care-best-baby-sunscreen,순하고 물로 잘 지워지는 아기 선크림 추천해 줘,products-baby-care,육아·반려동물,아기 선크림,확정,본인
+baby-care-best-baby-wash,아기 바스앤샴푸 순한 거 추천해 줘,products-baby-care,육아·반려동물,아기 바스앤샴푸,제외,
+board-games-families-kids-ko,아이와 가족이 함께 즐기기 좋은 보드게임은?,products-baby-boardgames,육아·반려동물,가족 보드게임,확정,본인
+baby-boardgames-best-toddler-boardgames,3세 4세 아이 첫 보드게임으로 좋은 거 추천해 줘,products-baby-boardgames,육아·반려동물,유아 보드게임,제외,
+food-coffee-best-capsule-coffee,맛있는 캡슐 커피 추천해 줘,products-food-coffee,먹거리,캡슐 커피,확정,본인
+food-coffee-best-bean-coffee,산미 적고 고소한 원두 추천해 줘,products-food-coffee,먹거리,고소한 원두,제외,
+food-coffee-best-decaf-coffee,디카페인 커피 브랜드 중에 맛있는 거 추천해 줘,products-food-coffee,먹거리,디카페인 커피,제외,
+food-coffee-best-drip-bag,드립백 커피 맛있는 브랜드 추천해 줘,products-food-coffee,먹거리,드립백 커피,확정,본인
+food-coffee-best-instant-coffee,맛있는 스틱 커피 추천해 줘,products-food-coffee,먹거리,스틱 커피,확정,본인
+cold-brew-coffee-concentrates,물에 타 먹는 콜드브루 원액 추천해 줘,products-food-coffee,먹거리,콜드브루 원액,제외,
+food-instant-best-spicy-ramen,요즘 제일 인기 많은 매운 라면 추천해 줘,products-food-instant,먹거리,매운 라면,확정,본인
+food-instant-best-instant-rice,즉석밥 브랜드 중에 어디가 제일 맛있어?,products-food-instant,먹거리,즉석밥,확정,본인
+food-instant-best-frozen-meal-3,에어프라이어에 돌려 먹기 좋은 냉동식품 브랜드 추천해 줘,products-food-instant,먹거리,에어프라이어용 냉동식품,확정,본인
+food-tea-best-general,맛있는 티 브랜드 추천해 줘,products-food-tea,먹거리,마시는 차,확정,본인
+food-tea-best-green-tea,맛있는 녹차 브랜드 추천해 줘,products-food-tea,먹거리,녹차,제외,
+food-tea-best-kombucha,맛있는 콤부차 브랜드 추천해 줘,products-food-tea,먹거리,콤부차,제외,
+food-water-best-general,물맛 좋은 생수 브랜드 추천해 줘,products-food-water,먹거리,생수,확정,본인
+food-dairy-best-plant-milk-2,무가당 두유 추천해 줘,products-food-dairy,먹거리,무가당 두유,확정,본인
+food-dairy-best-greek-yogurt,꾸덕한 그릭요거트 추천해 줘,products-food-dairy,먹거리,그릭요거트,확정,본인
+food-dairy-best-lactose-free,속 편하게 마시기 좋은 락토프리 우유 추천해 줘,products-food-dairy,먹거리,락토프리 우유,확정,본인
+plant-based-milk-brands,가장 인기 있는 식물성 대체유 브랜드는?,products-food-dairy,먹거리,식물성 우유,확정,본인
+food-dairy-best-cheese-butter,맛있는 천연 버터 브랜드 추천해 줘,products-food-dairy,먹거리,버터,확정,본인
+home-cleaning-best-fabric-softener,향 오래가는 섬유유연제 추천해 줘,products-home-cleaning,생활·주방,섬유유연제,제외,
+home-cleaning-best-laundry-detergent,캡슐 세탁세제 좋은 거 추천해 줘,products-home-cleaning,생활·주방,캡슐 세탁세제,확정,본인
+home-cleaning-best-bathroom-cleaner,욕실 물때 잘 지워지는 세정제 추천해 줘,products-home-cleaning,생활·주방,욕실 세정제,제외,
+home-cleaning-best-mold-remover,곰팡이 제거제 효과 좋은 거 추천해 줘,products-home-cleaning,생활·주방,곰팡이 제거제,확정,본인
+home-cleaning-best-dishwashing-detergent,식기세척기 전용 세제 추천해 줘,products-home-cleaning,생활·주방,식기세척기 세제,확정,본인
+home-cleaning-best-dish-soap,손에 순한 주방세제 추천해 줘,products-home-cleaning,생활·주방,주방세제,제외,
+clogged-drain-cleaners,막힌 배수구 잘 뚫어 주는 세정제 추천해 줘,products-home-cleaning,생활·주방,배수구 세정제,확정,본인
+fabric-deodorizers-clothes-odor,옷 냄새 잘 잡는 섬유 탈취제 뭐가 좋아?,products-home-cleaning,생활·주방,섬유 탈취제,확정,본인
+gentle-baby-laundry-detergents,아기 옷 빨 때 쓰기 좋은 순한 세제 추천해 줘,products-home-cleaning,생활·주방,아기 세탁세제,제외,
+washing-machine-tub-cleaners,세탁조 클리너 어느 제품이 제일 효과 좋아?,products-home-cleaning,생활·주방,세탁조 클리너,제외,
+home-paper-transactional-general,가성비 좋은 화장지 브랜드 뭐야?,products-home-paper,생활·주방,화장지,확정,본인
+home-paper-best-general-2,도톰한 키친타월 브랜드 추천해 줘,products-home-paper,생활·주방,키친타월,제외,
+home-paper-best-general-3,코 풀어도 안 따가운 부드러운 미용티슈 추천해 줘,products-home-paper,생활·주방,미용티슈,제외,
+home-garden-best-indoor-gardening,집에서 쓰기 좋은 식물재배기 추천해 줘,products-home-garden,생활·주방,식물재배기,제외,
+home-garden-best-pruning-tools,나무 가지치기할 때 쓰기 좋은 전정가위 추천해 줘,products-home-garden,생활·주방,전정가위,제외,
+pens-everyday-writing-ko,일상 필기에 가장 좋은 펜은?,products-office-pens,생활·주방,볼펜,확정,본인
+office-pens-best-general,필기감 좋은 샤프 추천해 줘,products-office-pens,생활·주방,샤프,확정,본인
+office-pens-best-general-2,입문용 만년필 추천해 줘,products-office-pens,생활·주방,입문용 만년필,확정,본인
+office-pens-best-general-3,공부할 때 쓰기 좋은 형광펜 추천해 줘,products-office-pens,생활·주방,형광펜,확정,본인
+sports-team-best-general,축구화 추천해 줘,products-sports-team,여행·운동·뷰티,축구화,제외,
+sports-team-best-general-3,풋살화 추천해 줘,products-sports-team,여행·운동·뷰티,풋살화,확정,본인
+sports-team-choose-general,축구공 어떤 브랜드가 좋아?,products-sports-team,여행·운동·뷰티,축구공,확정,본인
+sports-team-best-general-2,사회인 야구 글러브 추천해 줘,products-sports-team,여행·운동·뷰티,야구 글러브,확정,본인
+sports-team-best-general-4,실외 코트용 농구공 추천해 줘,products-sports-team,여행·운동·뷰티,농구공,확정,본인

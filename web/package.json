@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --mode preview",
-    "build": "vite build && node scripts/prerender.js",
-    "build:preview": "vite build --mode preview && node scripts/prerender.js --preview",
+    "build": "vite build && node scripts/og.js && node scripts/prerender.js",
+    "build:preview": "vite build --mode preview && node scripts/og.js --preview && node scripts/prerender.js --preview",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js"
   },

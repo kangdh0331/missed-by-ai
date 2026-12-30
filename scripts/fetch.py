@@ -3,6 +3,7 @@
 python scripts/fetch.py             측정 주, 측정하는 AI, 주제 보기
 python scripts/fetch.py questions   TOPICS에 적은 주제의 질문 목록 받기
 python scripts/fetch.py answers     data/questions.csv의 질문 답변 받기 (제외는 건너뜀)
+python scripts/fetch.py previous    같은 질문의 지난주 답변 받기 (새로 나온 답을 찾는 데 쓴다)
 python scripts/fetch.py aliases     받은 답변에 나온 이름의 공식 별칭 받기
 
 키는 .env 또는 환경 변수 GENRANK_API_KEY에서 읽고, 절대 출력하지 않는다.
@@ -10,6 +11,7 @@ python scripts/fetch.py aliases     받은 답변에 나온 이름의 공식 별
 """
 import csv
 import html
+import http.client
 import json
 import os
 import re
@@ -18,6 +20,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,6 +84,77 @@ TOPICS = (
     "products-vehicles-accessories",
     "products-vehicles-micromobility",
     "products-beauty-devices",
+    "products-electronics-drones",
+    "products-electronics-phone-accessories",
+    "products-fashion-backpacks",
+    "products-home-tools",
+    "products-home-grills",
+    "products-home-lighting",
+    "products-home-bath-fixtures",
+    "products-home-tableware",
+    "products-home-storage",
+    "products-beauty-grooming",
+    "products-beauty-epilators",
+    "products-beauty-oral",
+    "products-baby-feeding",
+    "products-baby-educational-toys",
+    "products-baby-toys",
+    "products-pets-beds",
+    "products-pets-grooming",
+    "products-pets-walking",
+    "products-music",
+    "products-sports-racquet",
+    "products-sports-winter",
+    "products-sports-water",
+    "products-sports-fishing",
+    "products-vehicles-tires",
+    "products-vehicles-cars",
+    "products-vehicles-suvs",
+    "products-vehicles-ev",
+    "products-vehicles-kei",
+    "products-vehicles-minivans",
+    "products-vehicles-motorcycles",
+    "products-fashion-shoes",
+    "products-fashion-boots",
+    "products-fashion-sandals",
+    "products-fashion-dress-shoes",
+    "products-fashion-outerwear",
+    "products-fashion-watches",
+    "products-fashion-eyewear",
+    "products-fashion-bags",
+    "products-fashion-wallets",
+    "products-fashion-activewear",
+    "products-fashion-golfwear",
+    "products-fashion-denim",
+    "products-fashion-suits",
+    "products-beauty-fragrance",
+    "products-beauty-haircare",
+    "products-beauty-hair-treatments",
+    "products-beauty-base-makeup",
+    "products-beauty-cleansing",
+    "products-beauty-moisturizer",
+    "products-beauty-serum",
+    "products-beauty-toner",
+    "products-beauty-mens",
+    "products-beauty-masks",
+    "products-beauty-lip",
+    "products-beauty-body-lotion",
+    "products-pets-dog-food",
+    "products-pets-cat-food",
+    "products-baby-diapering",
+    "products-baby-formula",
+    "products-baby-care",
+    "products-baby-boardgames",
+    "products-food-coffee",
+    "products-food-instant",
+    "products-food-tea",
+    "products-food-water",
+    "products-food-dairy",
+    "products-home-cleaning",
+    "products-home-paper",
+    "products-home-garden",
+    "products-office-pens",
+    "products-sports-team",
 )
 BATCH = 50  # /questions/results 한 번에 부를 수 있는 질문 수
 MAX_TRIES = 4
@@ -149,8 +223,12 @@ def api_get(path, key, **params):
                 raise ApiError(f"{path} 실패: HTTP {e.code} {code}") from None
             print(f"[API] {path} HTTP {e.code}. {wait}초 기다립니다.")
             time.sleep(wait)
-        except (urllib.error.URLError, TimeoutError) as e:
-            raise ApiError(f"{path} 연결 실패: {getattr(e, 'reason', e)}") from None
+        except (OSError, http.client.HTTPException, ValueError) as e:
+            # 연결이 끊기거나 응답이 잘린 경우. 잠깐 뒤에 다시 부른다.
+            if attempt == MAX_TRIES:
+                raise ApiError(f"{path} 연결 실패: {getattr(e, 'reason', e)}") from None
+            print(f"[API] {path} 연결이 끊겼습니다. 다시 부릅니다.")
+            time.sleep(attempt * 2)
 
 
 def cached_get(week, name, path, key, /, **params):
@@ -176,6 +254,10 @@ def latest_week(runs):
     if not weeks:
         raise ApiError("완료된 전국 측정 주가 없습니다.")
     return max(weeks)
+
+
+def week_before(week):
+    return (date.fromisoformat(week) - timedelta(days=7)).isoformat()
 
 
 def clean(text):
@@ -278,6 +360,9 @@ def fetch_answers(week, key):
             slug = r["question"]["slug"]
             if slug not in part:
                 continue
+            # 아직 측정하지 않은 질문은 저장하지 않는다. 저장하면 같은 주에 다시 받지 않는다.
+            if not r.get("week_start"):
+                continue
             got.add(slug)
             if r["week_start"] != week:
                 print(f"주의: {slug}는 {r['week_start']} 주 답변입니다.")
@@ -288,12 +373,51 @@ def fetch_answers(week, key):
             print(f"답변을 받지 못한 질문: {', '.join(lost)}")
 
 
-def fetch_aliases(week, key):
+def fetch_previous(week, key):
+    """질문 하나당 1회 부른다. 지난주에 측정하지 않은 질문은 건너뛴다."""
+    before = week_before(week)
+    for slug in read_slugs():
+        try:
+            cached_get(before, f"answers/{slug}", f"/questions/{slug}/results", key, week=before)
+        except ApiError as e:
+            if "NOT_FOUND" not in str(e) and "WEEK_NOT_MEASURED" not in str(e):
+                raise
+            print(f"지난주 답 없음: {slug}")
+
+
+def plain(name):
+    """띄어쓰기와 기호를 뺀 이름"""
+    return re.sub(r"[\W_]", "", html.unescape(name)).lower()
+
+
+def known_names(file):
+    """지금 화면 자료에 있는 이름들. 질문 → {이름: 그 제품의 모든 표기}. 화면에 쓰는 이름을 맨 앞에 둔다."""
+    out = {}
+    if file.exists():
+        for item in json.loads(file.read_text(encoding="utf-8"))["items"]:
+            names = out.setdefault(item.get("slug"), {})
+            for a in item.get("answers", []):
+                every = [a["name"], *a.get("also", [])]
+                for n in every:
+                    names.setdefault(plain(n), every)
+            # '그랜드 세이코'의 다른 표기에 '세이코'가 있어도 '세이코'는 그 답의 것이다.
+            for a in item.get("answers", []):
+                names[plain(a["name"])] = [a["name"], *a.get("also", [])]
+    return out
+
+
+# 하루 한도 1,000회에서 물건마다 2회씩 쓰고 남는 만큼. 다 못 받은 이름은 다음에 이어서 받는다.
+MAX_ALIASES = 300
+
+
+def fetch_aliases(week, key, most=None):
     """이름 하나당 1회 부른다. 합쳐지거나 지워진 이름은 건너뛴다.
 
-    지수를 많이 모으지 않도록 AI 2곳 이상이 말했는데 한글이 없는 이름만 받는다.
+    AI 2곳 이상이 말한 이름만, 한글이 없는 이름과 여러 AI가 말한 이름부터 받는다.
+    화면 자료에 다른 표기가 이미 있는 이름은 다시 받지 않는다(build_data.py의 known_names가 그대로 쓴다).
     """
-    ids = {}
+    ids, votes = {}, {}
+    known = known_names(ROOT / "web" / "data" / "items.json")
     for slug in read_slugs():
         file = RAW / week / "answers" / f"{slug}.json"
         if file.exists():
@@ -301,12 +425,15 @@ def fetch_aliases(week, key):
             for r in json.loads(file.read_text(encoding="utf-8"))["responses"]:
                 for e in r["entities"]:
                     said.setdefault((e["id"], e["name"]), set()).add(r["model_id"])
-            ids.update({
-                i: name for (i, name), ais in said.items()
-                if len(ais) > 1 and not re.search("[가-힣]", name)
-            })
-    todo = [i for i in ids if not (RAW / week / "entities" / f"{i}.json").exists()]
-    print(f"이름 {len(ids)}개 중 새로 받을 것 {len(todo)}개", flush=True)
+            for (i, name), ais in said.items():
+                spellings = known.get(slug, {}).get(plain(name), [])
+                if len(ais) > 1 and len(spellings) < (2 if re.search("[가-힣]", name) else 1):
+                    ids[i] = name
+                    votes[i] = max(votes.get(i, 0), len(ais))
+    have = {f.stem for f in RAW.glob("*/entities/*.json")}
+    left = sorted((i for i in ids if i not in have), key=lambda i: (bool(re.search("[가-힣]", ids[i])), -votes[i]))
+    todo = left[:most or MAX_ALIASES]
+    print(f"이름 {len(ids)}개 중 새로 받을 것 {len(todo)}개, 다음으로 미룬 것 {len(left) - len(todo)}개", flush=True)
     for i in todo:
         try:
             cached_get(week, f"entities/{i}", f"/entities/{i}", key)
@@ -316,7 +443,8 @@ def fetch_aliases(week, key):
             print(f"건너뜀: {clean(ids[i])}")
 
 
-COMMANDS = {"topics": fetch_topics, "questions": fetch_questions, "answers": fetch_answers, "aliases": fetch_aliases}
+COMMANDS = {"topics": fetch_topics, "questions": fetch_questions, "answers": fetch_answers,
+            "previous": fetch_previous, "aliases": fetch_aliases}
 
 
 def main(argv=()):
@@ -330,7 +458,7 @@ def main(argv=()):
         # 새 주가 완료됐는지 알아야 하므로 /runs만은 매번 부른다.
         week = latest_week(api_get("/runs", key, scope="national")["runs"])
         print(f"최신 전국 측정 주: {week}")
-        COMMANDS[name](week, key)
+        COMMANDS[name](week, key, *map(int, argv[1:2]))
     except ApiError as e:
         print(f"오류: {e}")
         return 1

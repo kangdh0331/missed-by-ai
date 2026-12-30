@@ -144,6 +144,28 @@ class FetchTest(unittest.TestCase):
         self.run_main("answers")
         self.assertIn("slugs=test-q3&", self.seen[3][0] + "&")  # 받은 질문은 다시 부르지 않는다
 
+    def test_does_not_save_unmeasured_answers(self):
+        data = fetch.ROOT / "data"
+        data.mkdir()
+        (data / "questions.csv").write_text("slug,status\ntest-q1,후보\n", encoding="utf-8-sig")
+        self.replies += [(200, {}, RUNS), (200, {}, {"results": [{"question": {"slug": "test-q1"}, "week_start": None}]})]
+        code, out = self.run_main("answers")
+        self.assertEqual(code, 0)
+        self.assertIn("받지 못한 질문: test-q1", out)
+        self.assertFalse((fetch.RAW / "2026-12-20" / "answers" / "test-q1.json").exists())
+
+    def test_retries_when_connection_drops(self):
+        good = mock.MagicMock()
+        good.__enter__.return_value = mock.Mock(read=lambda: b'{"ok": 1}', headers={})
+        cut = mock.MagicMock()
+        cut.__enter__.return_value = mock.Mock(read=lambda: b'{"ok"', headers={})
+        with mock.patch.object(fetch, "_opener") as opener, contextlib.redirect_stdout(io.StringIO()):
+            opener.open.side_effect = [ConnectionResetError("끊김"), cut, good]
+            self.assertEqual(fetch.api_get("/x", KEY), {"ok": 1})
+            opener.open.side_effect = ConnectionResetError("끊김")
+            with self.assertRaises(fetch.ApiError):
+                fetch.api_get("/x", KEY)
+
     def test_aliases(self):
         folder = fetch.RAW / "2026-12-20" / "answers"
         folder.mkdir(parents=True)
@@ -155,12 +177,34 @@ class FetchTest(unittest.TestCase):
             {"model_id": "b", "entities": names},
         ]}
         (folder / "test-q1.json").write_text(json.dumps(body), encoding="utf-8")
-        self.replies += [(200, {}, RUNS), (301, {"Location": "/x"}, {}), (200, {}, {"entity": {"aliases": []}})]
+        self.replies += [(200, {}, RUNS), (301, {"Location": "/x"}, {}), (200, {}, {"entity": {"aliases": []}}),
+                         (200, {}, {"entity": {"aliases": ["Test3"]}})]
         code, out = self.run_main("aliases")
         self.assertEqual(code, 0)
         self.assertIn("건너뜀: Test1", out)
-        self.assertEqual(len(self.seen), 3)  # 한글 이름 e3과 한 곳만 말한 e4는 받지 않는다
+        self.assertEqual(len(self.seen), 4)  # 한 곳만 말한 e4는 받지 않는다
+        self.assertIn("/entities/e3", self.seen[3][0])  # 한글 이름은 나중에 받는다
         self.assertTrue((fetch.RAW / "2026-12-20" / "entities" / "e2.json").exists())
+
+    def test_previous_week(self):
+        with mock.patch.object(fetch, "read_slugs", return_value=["a", "b"]):
+            self.replies = [(200, {}, RUNS), (200, {}, {"week_start": "2026-12-13"}),
+                            (404, {}, {"code": "WEEK_NOT_MEASURED"})]
+            code, out = self.run_main("previous")
+        self.assertEqual(code, 0)
+        self.assertIn("week=2026-12-13", self.seen[1][0])
+        self.assertTrue((fetch.RAW / "2026-12-13" / "answers" / "a.json").exists())
+        self.assertIn("지난주 답 없음: b", out)
+
+    def test_weekly_stops_when_current(self):
+        import weekly
+        data = fetch.ROOT / "web" / "data"
+        data.mkdir(parents=True)
+        (data / "items.json").write_text('{"items": [{"week": "2026-12-20"}]}')
+        self.replies = [(200, {}, RUNS)]
+        with contextlib.redirect_stdout(io.TextIOWrapper(io.BytesIO(), encoding="utf-8")):
+            self.assertEqual(weekly.main(), 0)
+        self.assertEqual(len(self.seen), 1)
 
     def test_usable_topics(self):
         good, bad = fetch.usable_topics(CATEGORIES["categories"])
